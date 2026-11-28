@@ -2,7 +2,7 @@
 
 Aplicativo educacional gamificado para alunos do 2º e 3º ano do ensino fundamental. O aluno cuida de um mascote e joga minijogos de matemática, português, ciências, história, geografia, artes (música, artes visuais e teatro) e tecnologia para ganhar moedas, XP e estrelas. O foco é lógica e atenção: cada partida mostra quantas tentativas o aluno usou, e ele compara o resultado com as próprias partidas anteriores.
 
-**Acesse:** [hamiltonlicheski.github.io/app-mm](https://hamiltonlicheski.github.io/app-mm/) (o endereço ainda usa o nome antigo do app, App MM)
+**Acesse:** [hamiltonlicheski.github.io/app-mm](https://hamiltonlicheski.github.io/app-mm/)
 
 Projeto da disciplina **Experiência Criativa: Explorando Computação e Inteligência Artificial**, Ciência da Computação, PUCPR, 2026/2.
 
