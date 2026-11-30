@@ -2,7 +2,7 @@
 
 Nov 26, 2026 · @Hamilton
 
-Este documento descreve o Educatata Web como ele está no arquivo `index.html` de 27/11/2026 (versão 39) e serve de referência para continuar o desenvolvimento com IA no modo de código. Quando o código e este documento discordarem, o código vale e o documento deve ser corrigido.
+Este documento descreve o Educatata Web como ele está no arquivo `index.html` e na pasta `midia/` de 30/11/2026 (versão 42) e serve de referência para continuar o desenvolvimento com IA no modo de código. Quando o código e este documento discordarem, o código vale e o documento deve ser corrigido.
 
 ## 1. Visão geral
 
@@ -120,9 +120,9 @@ Aparece só enquanto `estado.onboarded` for `false`.
   - `libras`: `midia/apresentacao-libras.mp4` (69 s, deitado, 1920 × 1080, com janela de Libras no canto), capa `midia/apresentacao-libras.jpg`.
 - Ao abrir a tela, uma janela pergunta **"Vídeo com Libras?"** ("Você precisa do vídeo com tradução em Libras, a Língua Brasileira de Sinais?"), com **Não** e **Sim, com Libras**. Tocar fora da janela vale como "Não". A escolha não fica salva: a pergunta aparece toda vez.
 - Depois da resposta, a caixa mostra a versão escolhida e o vídeo já começa a tocar. Um link embaixo ("Ver o vídeo com Libras" / "Ver o vídeo sem Libras") troca de versão.
-- O vídeo vira `<video controls playsinline>`; a música para quando o vídeo toca e volta quando pausa. Quando o vídeo começa, a narração do app também para (`calar()`), para as duas vozes nunca tocarem juntas.
+- O vídeo vira `<video controls playsinline>`; a música para quando o vídeo toca e volta quando ele pausa ou termina (se a criança ainda estiver na tela). Quando o vídeo começa, a narração do app também para (`calar()`), para as duas vozes nunca tocarem juntas.
 - A caixa acompanha a versão: em pé (9:16) para o vídeo sem Libras, com a altura acompanhando a tela (`clamp(200px, 100dvh − 398px, 540px)`), e deitada (16:9, largura toda) para o vídeo com Libras. O botão de tela cheia do player mostra o vídeo grande.
-- Se o arquivo não carregar (por exemplo, só o `index.html` aberto sem a pasta `midia/`), a caixa mostra "Vídeo indisponível" e, ao tocar, "Abra o app pelo site para ver o vídeo.". Com `src` vazio, mostra "Vídeo em produção".
+- Se o arquivo não carregar (por exemplo, só o `index.html` aberto sem a pasta `midia/`), a caixa mostra "Vídeo indisponível" e, ao tocar, "Abra o app pelo site para ver o vídeo.".
 - Como os vídeos foram feitos (decisões de edição, roteiro e o texto adaptado para o avatar de Libras): `Estudo de edição — Educatata.md`.
 - Título "Como usar" e três quadros com um desenho grande e uma palavra só: Tocar (dedo), Arrastar (mão) e Ouvir (alto-falante). Pensado para crianças que ainda leem pouco: quase sem texto.
 - Na primeira vez, esta é a última tela da apresentação: não tem **Pular**, só o botão **Começar**.
@@ -134,16 +134,17 @@ Aparece só enquanto `estado.onboarded` for `false`.
 Segue o wireframe de 20/11:
 
 - **Topo:** à esquerda, selo "Nível N" com a estrela em pixel art e barra de XP; à direita, o coração do dia e a pílula de moedas. Tocar no coração mostra "Hoje: X de 3 vitórias" e a frase do nível do dia.
-- **Aba de notícias:** faixa com o sprite do LED piscando e frases passando da direita para a esquerda, uma de cada vez, a 55 px/s, sem repetir a anterior. A lista (`noticiasDeHoje()`) junta `NOTICIAS` (28: novidades, uma dica para cada jogo, curiosidades e "desafios do dia", que levam o que a criança aprendeu para fora da tela, como "ache em casa três coisas com forma de círculo") com as datas do mês atual (`NOTICIAS_DO_MES`: Dia Mundial da Água, Dia Nacional do Livro Infantil, Dia dos Povos Indígenas, Meio Ambiente, festa junina, Folclore, Independência, Dia da Árvore, Dia das Crianças, Dia do Professor, Proclamação da República, Consciência Negra e o começo do verão). Com "reduzir movimento" ligado no aparelho (`prefers-reduced-motion`), cada frase aparece parada e troca a cada 7 s (`TEMPO_NOTICIA_PARADA`).
+- **Aba de notícias:** faixa com o sprite do LED piscando e frases passando da direita para a esquerda, uma de cada vez, a 55 px/s, sem repetir a anterior. A lista (`noticiasDeHoje()`) junta `NOTICIAS` (28: novidades, uma dica para cada jogo, curiosidades e "desafios do dia", que levam o que a criança aprendeu para fora da tela, como "ache em casa três coisas com forma de círculo") com as datas do mês atual (`NOTICIAS_DO_MES`: Dia Mundial da Água, Dia Nacional do Livro Infantil, Dia dos Povos Indígenas, Meio Ambiente, festa junina, Folclore, Independência, Dia da Árvore, Dia das Crianças, Dia do Professor, Proclamação da República, Consciência Negra e o começo do verão). Com "reduzir movimento" ligado no aparelho (`prefers-reduced-motion`), cada frase aparece parada e troca a cada 7 s (`TEMPO_NOTICIA_PARADA`). A faixa é um botão: tocar nela para a notícia, mostra o texto inteiro (borda azul) e lê em voz alta com a narração ligada; tocar de novo volta a passar. O mouse em cima também segura a notícia. Assim nada se move sem que a criança possa parar (WCAG 2.2.2).
 - **Centro:** mascote (×3) sobre a sombra em pixel art (`SOMBRA_MASCOTE`, 64 × 8, ×3) e, embaixo dele, o balão de fala em pixel art. Tocar no mascote: ele pula, toca um som, troca a frase do balão e lê a frase em voz alta (regras na seção 4.3.1). Na primeira vez, o balão diz "Oi! Eu sou seu mascote. Vamos jogar?"; depois, ao abrir a tela, ele cumprimenta pela hora ("Bom dia!", "Boa tarde!" ou "Boa noite!") e diz a frase do momento.
 - **Canto inferior esquerdo:** Visual (sprite do guarda-roupa) e, abaixo, Jogos (sprite do controle, botão laranja em destaque).
 - **Canto inferior direito:** Configurações (engrenagem) e, abaixo, Progresso (ampulheta).
 
 #### 4.3.0 Cenário: o cantinho de estudo
 
-Atrás do mascote fica um cenário em pixel art (ampliado 3x), com cantos arredondados: papel de parede listrado, janela com nuvem, quadrinho de estrela, estante com livros, cadernos e um globo, planta no vaso, chão de tábuas, um tapete lilás embaixo do mascote e, se couber, um baú e uma caixa de brinquedos. A sombra do mascote vira uma sombra escura e leve no tapete.
+Atrás do mascote fica um cenário em pixel art (ampliado 3x), com cantos arredondados, desenhado pela equipe (`visuais/Cenário - cantinho de estudo.png`, 115 × 140): papel de parede listrado, janela com nuvens, duas prateleiras com livros e um globo, planta no vaso, rodapé com sombra, chão de tábuas e um tapete lilás. A sombra do mascote vira uma sombra escura e leve no chão.
 
-- `cenarioEstudo(largura, altura, pes)` desenha o cenário do tamanho do palco, com o chão na altura dos pés do mascote; os objetos ficam centralizados e presos à linha do chão.
+- `cenarioEstudo(largura, altura, pes)` desenha o cenário do tamanho do palco: a parede, o rodapé e o chão de ponta a ponta, e os objetos do desenho (grade `OBJETOS_CENARIO`, cores em `CORES_CENARIO`) centralizados e presos à linha do chão. No tamanho do desenho, o resultado é igual ao PNG da equipe, pixel a pixel.
+- Os pés do mascote ficam no meio do tapete (10 pixels abaixo do rodapé). Em telas mais baixas, o cenário desce até 8 pixels para a janela caber, e o mascote fica mais perto da parede, logo atrás do tapete.
 - `ajustarCenario(palco)` mede o palco e os pés do mascote e põe o desenho como fundo. Um `ResizeObserver` redesenha quando o palco ou o balão de fala mudam de tamanho, então o mascote fica sempre em cima do tapete, em qualquer celular. Os desenhos ficam em cache.
 - Antes de aplicar, foi criado um ponto de restauração em `Pontos de restauração/2026-11-27 — antes do cenário da tela inicial/` (esta pasta não vai para o GitHub).
 
@@ -288,7 +289,7 @@ Aberta pelo botão da engrenagem. Título com engrenagem e, nesta ordem:
 - A janela rola se não couber na tela.
 - **Vídeo de ajuda** (com a TV em pixel art, `video`): abre a tela de ajuda.
 - **Ver a apresentação de novo**.
-- **Apagar progresso**: o primeiro toque troca o texto para "Toque de novo para apagar tudo"; o segundo zera o estado, mas mantém `onboarded`, as escolhas de música, sons e narração (`musica`, `som`, `voz` e `volumes`) e a dificuldade.
+- **Apagar progresso**: o primeiro toque troca o texto para "Toque de novo para apagar tudo" (mexer em qualquer outra opção desfaz esse pedido); o segundo zera o estado, mas mantém `onboarded`, as escolhas de música, sons e narração (`musica`, `som`, `voz` e `volumes`) e a dificuldade.
 - **Fechar** com o sprite da porta: a porta abre e fecha antes de a janela sumir.
 - Rodapé "Educatata · Experiência Criativa · PUCPR".
 
@@ -374,7 +375,7 @@ Somando, são **48 fases**. Como cada fase ainda sorteia o conteúdo dentro dela
 
 - **Antes do jogo:** tela explicando os três grupos, com exemplos e narração, e o botão "Entendi, vamos jogar!". Durante o jogo, o botão "O que é cada grupo?" (com o livro em pixel art) abre a explicação numa janela.
 - Explicação: **Substantivo** é o nome das coisas, pessoas, animais e lugares (escola, cachorro, Maria). **Verbo** é uma ação, o que alguém faz (correr, falar, pular). **Adjetivo** diz como uma coisa ou pessoa é (bonito, grande, feliz).
-- Cores fixas por grupo em `CORES_GRUPO`: Substantivo `#4C6EF5`, Verbo `#F76707`, Adjetivo `#2F9E44`. A mesma cor aparece na explicação, no texto do grupo e na linha da ligação.
+- Cores fixas por grupo em `CORES_GRUPO`: Substantivo `#4263EB`, Verbo `#C2410C`, Adjetivo `#2F7D3E` (escuras o bastante para ler no fundo branco). A mesma cor aparece na explicação, no texto do grupo e na linha da ligação.
 - Sorteia os conjuntos da fase (`FASES_CONEXAO`, seção 5.0.1; `conjuntoConexao()` põe cada conjunto no formato do jogo). Dentro de uma fase, nenhuma palavra se repete, e todas têm uma só classe (nada de "limpo", "canto" ou "larga", que também são verbos). A fase Dia a dia é a lista original abaixo; as outras seguem o mesmo modelo, com palavras do tema (ex.: Brincadeiras: Pipa, Empinar, Colorida; Pião, Girar, Rápido; Peteca, Jogar, Macia):
 
 | Conjunto | Substantivo | Verbo | Adjetivo |
@@ -686,7 +687,7 @@ Depois, as combinações foram conferidas também na tela, com o mascote ampliad
    - cadeado em pixel art + "Nível N" (desativado) se o nível do aluno for menor que o do item;
    - "Faltam N moedas" (desativado) se faltar dinheiro;
    - **Comprar**, nos outros casos.
-3. **Comprar** abre a confirmação "Comprar X? Vai custar N moedas. Você tem M." com **Cancelar** e **Comprar**. Ao confirmar: desconta as moedas, guarda o item em `comprados`, já coloca no mascote e mostra o aviso "X comprado!".
+3. **Comprar** abre a confirmação "Comprar X? Vai custar N moedas. Você tem M." com **Cancelar** e **Comprar**. Ao confirmar: desconta as moedas, guarda o item em `comprados`, já coloca no mascote e mostra o aviso "Compra feita: X!" (o mesmo texto serve para qualquer item, sem problema de masculino e feminino).
 4. **Item que o aluno já tem:** tocar coloca ou tira na hora. Cores só trocam (sempre há uma cor em uso).
 5. Itens bloqueados por nível também podem ser provados.
 
@@ -695,6 +696,10 @@ O rótulo de cada cartão, em ordem de prioridade: "Provando", "Usando", "Usar" 
 ## 8. Pixel art
 
 Os elementos de interface estão migrando para pixel art desenhada pela equipe no Pixilart. A regra principal: **todo sprite é ampliado por um número inteiro**, para os pixels não borrarem. O padrão é ×3 (`ESCALA = 3`); ×2 e ×1 só em lugares pequenos.
+
+### Exportação das pixel arts (PNG)
+
+Todas as pixel arts do app foram exportadas em PNG para `visuais/Exportados do app/` (471 imagens), em duas versões: **Tamanho original** (1 pixel do desenho = 1 pixel da imagem, o formato que o app usa) e **Ampliadas** (ampliadas por número inteiro, sem borrar, até cerca de 512 px). Pastas: Sprites, Desenhos (`ARTE`), Letras e números (fontes grande e pequena), Mascote (humores, com e sem piscar, e cores), Acessórios (ícones da loja e o mascote usando cada um), Coleções (capas), Quadros do Ateliê e Cenário. Para exportar de novo depois de mudar os desenhos, os PNGs saem das mesmas funções do app (`arteURL`, `quadroMascote`, `iconeAcessorio`, `cenarioEstudo`).
 
 ### Regras para novos sprites
 
@@ -758,7 +763,7 @@ Usa `border-image` (9-slice) com `balao-base.png` (24 × 24, cantos de 8 × 8, c
 
 ## 9. Áudio
 
-Há três camadas de som, cada uma com seu interruptor nas Configurações e salva no estado: `som`, `musica` e `voz`. Navegadores só liberam áudio depois do primeiro toque, por isso um ouvinte de `pointerdown` marca `interagiu = true` e só então a música começa.
+Há três camadas de som, cada uma com seu interruptor nas Configurações e salva no estado: `som`, `musica` e `voz`. Navegadores só liberam áudio depois de um gesto da criança. No toque, o gesto conta quando o dedo sai da tela, não quando encosta; por isso `liberarSom()` ouve `pointerup`, `touchend`, `mousedown`, `keydown` e `click` (o mesmo conjunto que bibliotecas como a Howler usam), marca `interagiu = true`, começa a música e libera a narração. Quem usa só o teclado também ouve a música. Quando o app vai para segundo plano (outra aba, outro aplicativo ou a tela bloqueada, evento `visibilitychange`), a narração para e o contexto de áudio é suspenso; ele volta quando a criança retorna.
 
 ### Efeitos sonoros — `tocar(tipo)`
 
@@ -835,9 +840,15 @@ Usa uma **voz gravada**: uma voz de IA criada para o Educatata, que não imita n
 - **Fala diferente do texto mostrado.** `ctl.instrucao(texto, falarAgora, fala)`, `ctl.msg/acerto/erro(..., fala)`, `aviso(texto, fala)` e `confirmar({ fala })` aceitam o que a narração deve dizer, em texto ou numa lista de frases.
 - **Teatro.** `{ emocao }` usa o áudio gravado com a emoção (pacote `teatro`, código `<frase>-<emoção>`).
 - `{ forcar: true }` fala mesmo com a narração desligada. Só o botão do alto-falante ao lado da instrução usa isso, porque é um pedido direto da criança.
-- **Primeiro toque.** Antes do primeiro toque na tela, o navegador não deixa tocar som. A fala fica guardada (`narracao.pendente`) e toca no primeiro toque, se a tela for a mesma. Esse toque também "libera" o elemento de áudio, para o iPhone deixar a narração tocar depois.
+- **Primeiro toque.** Antes do primeiro gesto, o navegador não deixa tocar som. A fala fica guardada (`narracao.pendente`) e toca no primeiro gesto, se a tela for a mesma. O gesto também "libera" o elemento de áudio (`vozLiberada`), para o iPhone deixar a narração tocar depois; enquanto isso não acontecer, cada gesto tenta de novo.
 - **Música e volume.** Enquanto fala, a música abaixa (`abafarMusica(true)`) e volta no fim. O volume da Narração (0 a 10) vale para os áudios e para a voz do aparelho.
 - **Números.** "Você tem N moedas" (até 999, acima diz "mais de mil"), "Você usou N tentativas", "Nível N" e os outros números falados têm uma frase gravada para cada valor.
+- **Velocidade.**
+  - Os áudios tocam 9% mais rápido do que a voz foi gerada (`VELOCIDADE = 1.0925` em `Voz/finalizar.py`, com o rubberband, sem mudar o tom). Isso dá cerca de 5,7 sílabas por segundo na mediana das falas. A equipe escolheu essa velocidade ouvindo amostras em quatro velocidades.
+  - Palavras soltas ("Dez", "Azul", "Isso!") tocam como foram geradas (`velocidade_da`), porque a aceleração borrava a consoante do começo.
+  - O áudio entra no rubberband com 0,3 s de silêncio a mais e sai cortado no tamanho exato, porque o filtro do ffmpeg às vezes descarta o fim.
+  - Para mudar, rode o `finalizar.py` com outra `VELOCIDADE`. Ele refaz os pacotes a partir dos mesmos áudios, sem gerar a voz de novo.
+  - Entre as frases de uma fala há 200 ms de pausa (`PAUSA_ENTRE_FRASES`). Entre uma fala e a próxima da fila há 350 ms (`PAUSA_ENTRE_FALAS`).
 
 **O que é lido (pensado para quem ainda não lê ou lê devagar):**
 
@@ -884,11 +895,12 @@ O progresso fica só no navegador do aparelho, em `localStorage`, com a chave **
 | `--fundo` | `#FFF7EC` | Fundo do app (creme) |
 | `--card` | `#fff` | Cartões e botões |
 | `--texto` | `#2B2A33` | Texto e contorno da pixel art |
-| `--suave` | `#6B6A75` | Texto secundário |
+| `--suave` | `#605F6A` | Texto secundário |
 | `--borda` | `#EADFCF` | Bordas |
-| `--prim` / `--prim-esc` | `#FF8A3D` / `#E8701F` | Cor principal (laranja) e sua sombra |
-| `--azul` | `#4C6EF5` | Selo de nível, seleção, gráficos |
-| `--verde` / `--verde-claro` | `#2F9E44` / `#D3F9D8` | Acerto, "Usando", meta cumprida |
+| `--prim` / `--prim-esc` | `#C2410C` / `#9A3412` | Cor principal (laranja) e sua sombra; com letra branca, contraste de 5,2:1 |
+| `--azul` | `#4263EB` | Selo de nível, dificuldade escolhida, links |
+| `--verde` / `--verde-claro` | `#2F9E44` / `#D3F9D8` | Acerto, "Usando", meta cumprida (fundos, bordas e barras) |
+| `--verde-texto` / `--verm-texto` | `#2B7239` / `#C92A2A` | Textos de acerto e de erro (mais escuros, para chegar a 4,5:1) |
 | `--vermelho` / `--verm-claro` | `#E03131` / `#FFE3E3` | Erro, coração, meta |
 | `--amarelo` | `#FFC933` | Estrelas e dica |
 | `--raio` | `18px` | Cantos arredondados |
@@ -908,8 +920,10 @@ O progresso fica só no navegador do aparelho, em `localStorage`, com a chave **
 - **Tem mais embaixo:** quando a tela pode rolar, aparece no pé dela uma setinha em pixel art que pula de leve (`prepararIndicativos()`); ela some quando chega ao fim, e tocar nela desce a tela. As janelas que rolam (ex.: Configurações em telas pequenas) mostram uma sombra em cima e embaixo enquanto há mais conteúdo.
 
 - Tela pensada para celular em pé, de 360 a 430 px de largura; acima de 500 px vira um "celular" centralizado.
-- Botões grandes (mínimo de 42 px), textos com contraste alto e narração para alunos que ainda leem devagar.
-- Botões só com ícone têm `aria-label`; mensagens dos jogos ficam em `aria-live="polite"`; o mascote e os gráficos têm texto alternativo.
+- Botões grandes (mínimo de 42 px), todo texto com contraste de pelo menos 4,5:1 (WCAG AA) e narração para alunos que ainda leem devagar.
+- Botões só com ícone têm `aria-label`; mensagens dos jogos ficam em `aria-live="polite"`; os avisos rápidos (que somem em 2 s) são anunciados por `#anuncio` (`role="status"`); as janelas têm `aria-modal="true"`; as barras de XP são `role="progressbar"`; o mascote e os gráficos têm texto alternativo.
+- Todos os jogos funcionam pelo teclado. No Caça-palavras, as letras são botões com nome ("R, linha 1, coluna 6"), só uma entra no Tab, as setas andam pela grade e Enter ou Espaço marca a primeira e depois a última letra. No Mundo digital: Enter ou Espaço no botão de ligar funcionam como o dedo (soltar rápido é apertar, segurar é segurar) e Enter no cabo liga o carregador. Os sinos do Maestro e o dinheiro do Mercadinho também respondem ao teclado.
+- Num navegador antigo demais para o código (anterior a 2020), aparece um aviso pedindo para atualizar, em vez de uma tela em branco.
 - Com `prefers-reduced-motion: reduce`, as animações e transições ficam quase instantâneas, e as notícias da tela inicial ficam paradas (trocam a cada 7 s).
 - Arrastar (Mercadinho e caça-palavras) usa Pointer Events, então funciona com dedo, mouse e caneta; as áreas arrastáveis têm `touch-action: none` para não rolar a tela.
 
@@ -919,7 +933,7 @@ O progresso fica só no navegador do aparelho, em `localStorage`, com a chave **
 
 1. **Mantenha o arquivo único** `index.html`, sem bibliotecas, frameworks ou etapa de build, a menos que a equipe peça outra coisa. Ele tem que abrir direto no navegador e funcionar offline. Os vídeos e os pacotes de voz ficam em `midia/`; sem essa pasta o app continua funcionando (o vídeo mostra um aviso e a narração usa a voz do aparelho).
 2. **Escreva em português**: nomes de variáveis e funções, comentários e todos os textos da interface (com acentos corretos).
-3. **Comente o que não for óbvio**, no mesmo estilo dos comentários atuais. O código será explicado pela equipe na apresentação.
+3. **Comente o que não for óbvio**, no mesmo estilo dos comentários atuais: curto, dizendo o que o trecho faz e por quê. Nada de histórico de mudanças ("antes era…", isso vai na seção 14), de autoria ("feito pela IA") ou de palavras em maiúsculas para dar ênfase. O código será explicado pela equipe na apresentação.
 4. **Troque de tela só com `ir(tela, dados)`.** Nova tela = nova função `telaX(main, dados)` registrada em `TELAS`. Telas abertas a partir da inicial usam `cabecalho()` e `ligarVoltar(main)`.
 5. **Novo minijogo** = nova entrada em `JOGOS` com `nome`, `artigo`, `materia`, `icone`, `fundo`, `dificuldades` (`facil`, `medio` e `dificil`, lidas em `ctl.config`) e `iniciar(area, ctl)`. Use só as funções de `ctl` (seção 2), chame `ctl.tentativa()` a cada tentativa e `ctl.fim(minimo)` no final. Adicione também a música em `MUSICAS` e `ARQUIVOS_MUSICA` com o mesmo id: uma variação do motivo do mascote no estilo do jogo, com camadas 0, 1 e 2 (veja o estudo musical).
 6. **Atrasos dentro de jogos** sempre com `ctl.depois(ms, fn)`; fora deles, guarde `partida` e confira antes de agir.
@@ -930,7 +944,7 @@ O progresso fica só no navegador do aparelho, em `localStorage`, com a chave **
 11. **Textos para crianças de 7 a 9 anos**: frases curtas, positivas, sem termos técnicos. Erros nunca são punitivos ("Tente de novo!").
 12. **Sem emojis no app:** todo ícone é pixel art (em `SPRITES` ou `ARTE`). Para um ícone novo, desenhe em `ARTE`.
 13. **Não adicione fotos ou vídeos** até a equipe mandar os arquivos; use os espaços reservados (`VIDEO_AJUDA`, `ARQUIVOS_MUSICA`).
-14. **Registre cada pedido feito à IA** em `PROMPTS.md`, porque os prompts também são entregáveis.
+14. **`PROMPTS.md`** foi entregue ao professor com a atividade (30/11/2026) e não recebe mais entradas.
 
 ### Como testar
 
@@ -965,7 +979,7 @@ No GitHub, o `index.html` fica na raiz do repositório. Em Settings → Pages, e
 - [x] Efeitos `acerto`, `erro`, `moeda` e `vitoria` refeitos no tom da música, `erro` mais gentil e som próprio para tocar no mascote (`mascote`).
 - [x] Vídeo de ajuda (`VIDEOS_AJUDA`): vídeo de apresentação em duas versões, sem Libras (`midia/apresentacao.mp4`) e com Libras (`midia/apresentacao-libras.mp4`) feitas a partir da narração da equipe (scripts em `Video/trabalho/`, roteiro em `roteiro.py`). A narração dos vídeos continua sendo a gravação da equipe.
 - [x] Voz da narração do app: voz de IA criada para o Educatata (`Estudo de voz — Educatata.md`, scripts em `Voz/`).
-- [ ] Ouvir e aprovar a voz nova do app antes de publicar. Se um dia alguém da equipe gravar as frases, basta trocar os pacotes de `midia/voz/`.
+- [ ] Ouvir a voz nova dentro do app antes de publicar. A equipe já ouviu as amostras e escolheu a velocidade (15% mais rápida). Se um dia alguém da equipe gravar as frases, basta trocar os pacotes de `midia/voz/`.
 - [ ] Libras do vídeo: a janela usa o avatar do VLibras (tradução automática). Antes de publicar, uma pessoa que saiba Libras deve assistir e aprovar.
 
 ### Decisões
@@ -989,6 +1003,9 @@ No GitHub, o `index.html` fica na raiz do repositório. Em Settings → Pages, e
 
 | Data | Versão | O que mudou |
 | --- | --- | --- |
+| 30/11/2026 | Web 42 | Cenário da tela inicial trocado pelo desenho da equipe (janela, prateleiras com livros e globo, planta, rodapé com sombra e tapete), igual ao PNG pixel a pixel e ajustado a cada tamanho de tela, com o mascote no meio do tapete; saíram o quadrinho de estrela, o baú e a caixa de brinquedos |
+| 30/11/2026 | Web 41 | Revisão geral antes de publicar a versão com narração: robôs jogaram as 144 combinações de jogo, fase e dificuldade sem nenhum erro. O som passa a ser liberado no gesto certo (dedo saindo da tela, clique ou tecla) e para com o app em segundo plano; a faixa de notícias para e é lida ao tocar; o Maestro espera a voz terminar antes de tocar os sinos; o Caça-palavras e o Mundo digital funcionam pelo teclado (agora todos os jogos funcionam); os botões finos do celular e do tablet desenhados ganharam uma área de toque maior, para fora do aparelho; laranja dos botões principais mais escuro (`#C2410C`, escolha da equipe entre duas opções) e cores de texto um pouco mais escuras, para todo texto chegar ao contraste de 4,5:1 (WCAG AA); avisos anunciados ao leitor de tela; "Compra feita: X!" no lugar de "X comprado!"; marcar de novo uma palavra já achada no Caça-palavras não conta tentativa; "Apagar progresso" não fica armado depois de mexer em outra opção; correções de português ("antes da chegada dos portugueses", "vai para a lixeira", imperativos com "você" nas frases do mascote, "K-pop"); comentários do código reescritos e código sem uso removido; 54 frases novas na narração (notícias e textos corrigidos) |
+| 28/11/2026 | Web 40 | Narração 15% mais rápida, escolhida pela equipe ouvindo amostras em quatro velocidades: a voz toca 9% mais rápido do que foi gerada (cerca de 5,7 sílabas por segundo), sem mudar o tom; palavras soltas na velocidade original, para a consoante do começo sair nítida; corrigido o fim de alguns áudios, que o filtro de velocidade cortava; "Depois o segundo..." (Como jogar do Maestro) gerada de novo, porque o "De" saía fraco; pacotes de voz refeitos a partir dos mesmos áudios (61,9 MB); ponto de restauração com os pacotes anteriores |
 | 27/11/2026 | Web 39 | Narração refeita com uma voz de IA mais humana, doce e acolhedora, criada para o app (estudo em `Estudo de voz — Educatata.md`): todas as frases faladas gravadas em pacotes (`midia/voz/`), com a voz do aparelho de reserva; um canal só para a narração, que para ao trocar de tela, ao fechar janelas e as Configurações e quando o vídeo começa; o "Isso!" do Teatro e a última fala de cada jogo não são mais cortados; números, moedas e tentativas falados por inteiro; correções no texto falado ("Coragem!.", "Pedro B..", "1 tentativas", lista do Mercadinho). A narração do vídeo de apresentação não mudou |
 | 27/11/2026 | Web 38 | Vídeo de apresentação refeito com as telas novas e edição mais humana (estudo em `Estudo de edição — Educatata.md`), em duas versões: em pé sem Libras e deitada com janela de Libras (avatar do VLibras); a tela "Como usar" pergunta se o aluno precisa de Libras e tem um link para trocar de versão; ponto de restauração antes da mudança |
 | 27/11/2026 | Web 37 | Revisão e testes de todos os jogos e fases antes da publicação (robôs jogando até a vitória e milhares de sorteios conferidos). Corrigido: rosa dos ventos desenhada em cima da casa do canto do mapa (agora fica ao lado do botão N); SOM podia nascer dentro de SOMBRA no Caça-palavras; prédios repetidos no mapa; pesos para fora do prato na Balança (Dois pesos iguais, Difícil); botão "?" e mapa do Fácil fora da tela em celular de 320 px; bolinhas do Maestro que não apagavam no "Ouvir de novo"; sinos do Maestro e dinheiro do Mercadinho agora funcionam pelo teclado; foco preso na setinha "tem mais embaixo"; borda azul de seleção no botão Jogos da tela inicial (mouse e teclado), que faltava; histórico de 200 para 2000 partidas (o Progresso parava de contar e cartões do Caderno fechavam de novo depois da 201ª vitória); janelas pelo teclado (Esc fecha como tocar fora, o foco entra na janela e volta ao botão que a abriu, o Tab não sai dela, e nas Configurações o foco fica no mesmo botão depois de cada toque); leitor de tela: "Volume dos sons" e o liga/desliga diz se está ligado (`aria-pressed`); a dificuldade da tela Progresso só filtra as estatísticas, sem mudar a dos jogos; `.gitignore` |

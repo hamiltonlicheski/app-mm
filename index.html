@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FF8A3D">
+<meta name="theme-color" content="#C2410C">
 <meta name="description" content="Educatata: aplicativo educacional gamificado com mascote e minijogos para o 2º e 3º ano do ensino fundamental.">
 <title>Educatata — Aprenda jogando</title>
 <link rel="icon" id="icone-aba" href="data:,">
@@ -12,13 +12,15 @@
     --fundo: #FFF7EC;
     --card: #fff;
     --texto: #2B2A33;
-    --suave: #6B6A75;
+    --suave: #605F6A;
     --borda: #EADFCF;
-    --prim: #FF8A3D;
-    --prim-esc: #E8701F;
-    --azul: #4C6EF5;
+    --prim: #C2410C;       /* laranja dos botões: a letra branca em cima tem contraste de 5,2:1 */
+    --prim-esc: #9A3412;
+    --azul: #4263EB;   /* tons de texto escolhidos para contraste mínimo de 4,5:1 (WCAG AA) */
     --verde: #2F9E44;
     --verde-claro: #D3F9D8;
+    --verde-texto: #2B7239;   /* verde e vermelho de texto: mais escuros que os de fundo, para ler bem */
+    --verm-texto: #C92A2A;
     --vermelho: #E03131;
     --verm-claro: #FFE3E3;
     --amarelo: #FFC933;
@@ -184,7 +186,7 @@
   .d-centro { text-align: center; line-height: 0; }
   .d-btn { background: #fff; border: 2px solid var(--borda); border-radius: 10px; padding: 6px 10px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; line-height: 1.1; }
   .d-btn.verde { background: var(--prim); color: #fff; border-color: var(--prim-esc); }
-  .d-btn.on, .d-btn.verde.on { background: var(--verde-claro); border-color: var(--verde); color: var(--verde); }
+  .d-btn.on, .d-btn.verde.on { background: var(--verde-claro); border-color: var(--verde); color: var(--verde-texto); }
   .demo .marcado { outline: 3px solid var(--prim); outline-offset: 1px; }
   .demo .riscado { text-decoration: line-through; opacity: .55; }
   .d-grade { display: grid; grid-template-columns: repeat(5, 28px); gap: 2px; }
@@ -223,13 +225,13 @@
   .d-sol.pintado { background: #F76707; border-style: solid; }
   .d-fala { font-size: 15px; }
   .jogo-topo h2 { flex: 1; text-align: center; font-size: 19px; display: flex; align-items: center; justify-content: center; gap: 6px; }
-  /* celular estreito (320 px): nomes longos ("Jogo da memória") empurravam o botão "?" para fora da tela */
+  /* celular estreito (320 px): o título encolhe, senão nomes longos ("Jogo da memória") empurram o botão "?" para fora da tela */
   @media (max-width: 360px) { .jogo-topo { gap: 6px; } .jogo-topo h2 { min-width: 0; font-size: 16px; } .jogo-topo h2 img { display: none; } }
   .instrucao { text-align: center; color: var(--suave); font-weight: 700; margin: 10px 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .area-jogo { flex: 1; display: flex; flex-direction: column; gap: 12px; }
   .msg { text-align: center; font-weight: 800; min-height: 24px; margin: 8px 0 0; }
-  .msg.ok { color: var(--verde); }
-  .msg.erro { color: var(--vermelho); }
+  .msg.ok { color: var(--verde-texto); }
+  .msg.erro { color: var(--verm-texto); }
   .jogo-rodape { text-align: center; color: var(--suave); font-weight: 700; padding-top: 4px; }
   .treme { animation: treme .4s; }
   @keyframes treme { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
@@ -247,7 +249,7 @@
   .pedido-txt { background: #fff; border-radius: 14px; padding: 10px; text-align: center; font-weight: 700; border: 2px solid var(--borda); }
   .mesa { border: 3px dashed #D9B98F; background: #FBEBD3; border-radius: 16px; min-height: 100px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; align-items: center; }
   .mesa-total { width: 100%; display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
-  .mesa-vazia { color: #A88B66; font-weight: 700; margin: auto; display: flex; align-items: center; gap: 8px; }
+  .mesa-vazia { color: #7A6450; font-weight: 700; margin: auto; display: flex; align-items: center; gap: 8px; }
   .carteira h4 { margin: 2px 0 6px; font-size: 13px; color: var(--suave); text-align: center; }
   .notas, .moedas { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
   /* notas e moedas são desenhos em pixel art: o botão fica só com a imagem */
@@ -294,7 +296,7 @@
   @keyframes piscaDica { 50% { background: var(--amarelo); } }
   .lista-palavras { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .lista-palavras span { background: #fff; border: 2px solid var(--borda); border-radius: 99px; padding: 4px 12px; font-weight: 800; }
-  .lista-palavras span.achada { text-decoration: line-through; color: var(--verde); border-color: var(--verde); background: var(--verde-claro); }
+  .lista-palavras span.achada { text-decoration: line-through; color: var(--verde-texto); border-color: var(--verde); background: var(--verde-claro); }
 
 
 
@@ -312,7 +314,7 @@
   .destino-mapa { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 18px; }
   .mapa { position: relative; display: grid; margin: 0 auto; border: 4px solid var(--texto); line-height: 0; width: max-content; }
   .mascote-mapa { position: absolute; left: 0; top: 0; transition: transform .2s; line-height: 0; }
-  /* a rosa dos ventos fica ao lado do botão N, fora do mapa: em cima do mapa ela cobria a casa do canto */
+  /* a rosa dos ventos fica ao lado do botão N, fora do mapa, para não cobrir nenhuma casa */
   .rosa-mapa { position: absolute; right: 0; top: 2px; line-height: 0; }
   .controle-mapa { position: relative; width: max-content; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .controle-mapa div { display: flex; gap: 6px; }
@@ -323,7 +325,7 @@
   /* ---------- maestro ---------- */
   .maestro-topo { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 20px; }
   .maestro-topo .mascote { margin: 0; }
-  .aviso-som { text-align: center; color: var(--vermelho); font-weight: 800; margin: 0; }
+  .aviso-som { text-align: center; color: var(--verm-texto); font-weight: 800; margin: 0; }
   .sinos { display: flex; justify-content: center; gap: 8px; }
   .sino { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 900; line-height: 1; padding: 4px; touch-action: manipulation; min-width: 0; flex: 0 1 auto; }
   .sino img { max-width: 100%; height: auto; }   /* celular estreito (320px): os 4 sinos encolhem em vez de sair da tela */
@@ -378,7 +380,7 @@
   .saber.fechado { background: #F1F3F5; border-style: dashed; color: var(--suave); font-weight: 700; }
   .pergunta-revisao { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: 20px; margin: 8px 0 14px; }
   .opcoes-revisao { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
-  .opcoes-revisao .btn.certa-rev { background: var(--verde-claro); border-color: var(--verde); color: var(--verde); }
+  .opcoes-revisao .btn.certa-rev { background: var(--verde-claro); border-color: var(--verde); color: var(--verde-texto); }
   .opcoes-revisao .btn.errada-rev { background: var(--verm-claro); border-color: var(--vermelho); }
   .opcoes-revisao .btn:disabled { opacity: 1; }
   /* ---------- carregando ---------- */
@@ -392,12 +394,12 @@
   .dica-carregando { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 8px; max-width: 300px; font-weight: 800; color: var(--suave); }
 
 
-  /* ---------- dificuldades novas (Difícil) ---------- */
+  /* ---------- peças que só aparecem no Difícil ---------- */
   .pistas { display: flex; flex-direction: column; gap: 6px; }
   .pista { display: flex; align-items: center; gap: 8px; text-align: left; background: #fff; border: 3px solid var(--texto); padding: 6px 8px; font-weight: 700; font-size: 14px; line-height: 1.2; }
   .pista b { flex: none; width: 24px; height: 24px; display: grid; place-items: center; background: var(--azul); color: #fff; }
   .pista.achada { background: var(--verde-claro); border-color: var(--verde); }
-  .pista em { font-style: normal; font-weight: 900; color: var(--verde); }
+  .pista em { font-style: normal; font-weight: 900; color: var(--verde-texto); }
   .conexao.dois { display: grid; grid-template-columns: 1fr 1fr; row-gap: 0; }
   .col-conexao { display: flex; flex-direction: column; justify-content: space-around; gap: 8px; }
   .col-conexao .palavra { padding: 10px 6px; }
@@ -405,7 +407,7 @@
   .lados small { font-size: 11px; }
   .carta-texto { font-size: 14px; line-height: 1.1; padding: 2px; text-align: center; }
   .produto.escolher { border: 3px solid var(--borda); }
-  .ao-contrario { display: block; font-size: 14px; color: var(--vermelho); }
+  .ao-contrario { display: block; font-size: 14px; color: var(--verm-texto); }
   .pergunta-papel { margin: 0; text-align: center; font-weight: 900; font-size: 18px; }
 
   /* ---------- mundo digital ---------- */
@@ -432,6 +434,13 @@
   .botao-menu { line-height: 0; }
   .janela-pc { margin: 10px; background: #fff; border: 3px solid var(--texto); padding: 8px; display: flex; gap: 8px; align-items: center; line-height: 0; }
   .botao-ap { position: absolute; padding: 0; }
+  /* os botões do aparelho são finos (12 a 16 px) para um dedo de criança: a área de toque cresce para fora
+     do aparelho, sem mudar o desenho e quase sem entrar na tela */
+  .botao-ap::after { content: ''; position: absolute; inset: -4px; }
+  .botao-ap.lado-esq::after { left: -16px; }
+  .botao-ap.lado-dir::after { right: -16px; }
+  .botao-ap.lado-cima::after { top: -16px; }
+  .botao-ap.lado-baixo::after { bottom: -16px; }
   .botao-ap:active { background: rgba(255, 255, 255, .35); }
   .entrada-ap { position: absolute; }
   .cabo-area { display: flex; justify-content: center; margin-top: -6px; }
@@ -486,6 +495,7 @@
   .toggle.on { background: var(--verde); }
   .toggle.on::after { left: 28px; }
   .sobre { font-size: 12px; color: var(--suave); text-align: center; margin: 0; }
+  .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--texto); color: #fff; padding: 10px 16px; border-radius: 14px; font-weight: 700; z-index: 60; animation: toast 2.2s forwards; max-width: 90%; text-align: center; }
   @keyframes toast { 0% { opacity: 0; transform: translate(-50%, 10px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
 
@@ -503,7 +513,6 @@
   .video-falso .play { width: 64px; height: 64px; border-radius: 99px; background: rgba(255, 255, 255, .25); display: grid; place-items: center; font-size: 26px; }
   .dicas-uso { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .dicas-uso div { background: #fff; border: 2px solid var(--borda); border-radius: 14px; padding: 12px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 16px; }
-  .modal-icone { display: flex; align-items: center; gap: 8px; }
 
   /* ---------- explicação da conexão ---------- */
   .explica { display: flex; flex-direction: column; gap: 10px; }
@@ -545,16 +554,15 @@
   .dois-numeros .card { text-align: center; padding: 10px; }
   .dois-numeros b { display: block; font-size: 28px; }
   .dois-numeros small { color: var(--suave); font-weight: 700; }
-  .legenda { background: #EDF2FF; border-radius: 14px; padding: 10px 12px; font-weight: 700; font-size: 14px; color: #364FC7; margin-bottom: 8px; }
   .linha-jogo { width: 100%; text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
   .linha-jogo .cab { display: flex; align-items: center; gap: 10px; }
   .linha-jogo .cab .ico { font-size: 26px; }
   .linha-jogo .cab b { flex: 1; font-size: 16px; }
   .linha-jogo .info { display: flex; justify-content: space-between; gap: 8px; color: var(--suave); font-weight: 700; font-size: 14px; }
   .status { font-weight: 800; border-radius: 99px; padding: 2px 10px; font-size: 13px; white-space: nowrap; }
-  .status.melhor { background: var(--verde-claro); color: var(--verde); }
-  .status.igual { background: #FFF3BF; color: #A06A00; }
-  .status.pior { background: #FFE8CC; color: #D9480F; }
+  .status.melhor { background: var(--verde-claro); color: var(--verde-texto); }
+  .status.igual { background: #FFF3BF; color: #8A5A00; }
+  .status.pior { background: #FFE8CC; color: #B03A0A; }
   .status.nada { background: #F1F3F5; color: var(--suave); }
   .barras { display: flex; flex-direction: column; gap: 5px; border-top: 2px dashed var(--borda); padding-top: 8px; }
   .barras-tit { margin: 0 0 2px; font-size: 13px; color: var(--suave); font-weight: 700; }
@@ -571,7 +579,7 @@
   .selo.recorde { background: #FFF3BF; border-color: var(--amarelo); color: #8A5A00; }
   .premios { display: flex; gap: 10px; }
   .ganhos-det { margin: -8px 0 0; color: var(--suave); font-weight: 700; font-size: 13px; line-height: 1.5; }
-  .bonus-meta { color: var(--vermelho); }
+  .bonus-meta { color: var(--verm-texto); }
   .dica-dif { margin: -6px 0 12px; text-align: center; color: var(--suave); font-weight: 700; font-size: 13px; }
   .premios .pill { font-size: 18px; padding: 8px 16px; }
   .acoes { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
@@ -579,18 +587,20 @@
   /* ---------- sprites em pixel art ---------- */
   .px { image-rendering: pixelated; image-rendering: crisp-edges; display: inline-block; vertical-align: middle; flex: none; }
 
-  /* ---------- tela inicial (20/11) ---------- */
+  /* ---------- tela inicial ---------- */
   .home { flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
   .home-topo { display: flex; align-items: center; gap: 10px; }
   .home-topo .nivel { flex: 1; }
   .home-topo .barra-xp { max-width: none; height: 14px; }
   .hud { display: flex; align-items: center; gap: 6px; }
   .hud .coracao { background: none; padding: 0; line-height: 0; }
-  .noticias { display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid var(--borda); border-radius: 14px; padding: 8px 10px; overflow: hidden; }
+  .noticias { display: flex; align-items: center; gap: 8px; width: 100%; background: #fff; border: 2px solid var(--borda); border-radius: 14px; padding: 8px 10px; overflow: hidden;
+    font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .noticias.pausada { border-color: var(--azul); }
   .noticias-tag { font-size: 18px; flex: none; }
   .trilho { flex: 1; overflow: hidden; white-space: nowrap; position: relative; height: 22px; }
   .trilho span { position: absolute; left: 0; top: 0; font-weight: 700; line-height: 22px; will-change: transform; }
-  /* com "reduzir movimento" ligado no aparelho, a notícia fica parada e pode quebrar a linha */
+  /* parada (tocou na faixa ou o aparelho pede menos movimento): a notícia aparece inteira e pode quebrar a linha */
   .trilho.parada { height: auto; white-space: normal; }
   .trilho.parada span { position: static; display: block; line-height: 1.3; }
   .palco { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 260px; }
@@ -623,8 +633,8 @@
   .btn-home { width: 100px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 2px solid var(--borda); border-radius: 18px; padding: 8px 4px 6px; font-weight: 800; font-size: 12.5px; box-shadow: var(--sombra); }
   .btn-home .ico-home { height: 36px; display: grid; place-items: center; font-size: 28px; }
   .btn-home.destaque { background: var(--prim); border-color: var(--prim-esc); color: #fff; box-shadow: 0 4px 0 var(--prim-esc); outline: none; animation: none; }
-  /* o "outline: none" acima (que tira o pisca-pisca amarelo das dicas) apagava também a borda azul de seleção do botão Jogos:
-     ela volta aqui, igual à dos outros botões (teclado e mouse; o dedo arrastando já usa .mirado) */
+  /* o "outline: none" acima (que tira o pisca-pisca amarelo das dicas) também tiraria a borda azul de seleção do botão Jogos:
+     ela é posta de volta aqui, igual à dos outros botões (teclado e mouse; o dedo arrastando usa .mirado) */
   .btn-home.destaque:focus-visible { outline: 3px solid #4C6EF5; outline-offset: 2px; }
   @media (hover: hover) and (pointer: fine) { .btn-home.destaque:hover { outline: 3px solid #4C6EF5; outline-offset: 2px; } }
   .btn-home:active { transform: translateY(3px); }
@@ -667,12 +677,11 @@
   .grafico-dias svg { width: 100%; height: auto; display: block; }
   .hoje-result { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--suave); }
 
-  /* ---------- ícones em pixel art (23/11) ---------- */
+  /* ---------- ícones em pixel art ---------- */
   .nivel-badge .px { margin: -4px 0; }
   .rotulo-opcao { display: flex; align-items: center; gap: 8px; }
   .titulo-config { display: flex; align-items: center; gap: 8px; }
   .btn-fechar { display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .btn-porta { padding: 0; }
   .noticias-tag .px { animation: pisca-led 1.2s steps(2) infinite; }
   @keyframes pisca-led { 50% { opacity: .45; } }
   .prog-nivel b .px, .cabecalho h2 .px { vertical-align: -6px; }
@@ -685,10 +694,27 @@
 <body>
 <div id="app">
   <main id="conteudo"></main>
+  <!-- o leitor de tela anuncia aqui os avisos rápidos (aviso), que somem da tela em 2 segundos -->
+  <p id="anuncio" class="so-leitor" role="status" aria-live="polite"></p>
 </div>
 
 <script>
+// Este pedaço usa só JavaScript antigo de propósito: se o navegador for velho demais para o app
+// (o código principal usa recursos de 2020 em diante), aparece um aviso em vez de uma tela vazia.
+window.addEventListener('load', function () {
+  var tela = document.getElementById('conteudo');
+  if (window.EDUCATATA_OK || !tela || tela.firstChild) return;
+  tela.innerHTML = '<p style="margin:40px 20px;font-weight:700;text-align:center;line-height:1.5">' +
+    'Este navegador é antigo demais para o Educatata.<br>Atualize o navegador ou abra o app em outro aparelho.</p>';
+});
+</script>
+<script>
 'use strict';
+/* O app inteiro fica neste arquivo (HTML, CSS e JavaScript, sem bibliotecas). As partes vêm nesta
+   ordem, cada uma com um título em maiúsculas: utilidades, estado salvo, economia, som e narração,
+   música, sprites e pixel art, coração do dia, mascote e coleções, dados dos jogos, os onze minijogos,
+   navegação, telas, frases do mascote, cenário, como jogar, conquistas, caderno, carregando e início.
+   Para entender uma tela, procure a função dela na lista TELAS, perto do fim do arquivo. */
 
 /* =========================================================
    UTILIDADES
@@ -705,8 +731,8 @@ const embaralhar = lista => {
   return a;
 };
 const reais = centavos => 'R$ ' + (centavos / 100).toFixed(2).replace('.', ',');
-const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-// estrelasPx (estrelas em pixel art) fica depois dos sprites
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // tira os acentos (á → a, ç → c)
+// estrelasPx (estrelas em pixel art) fica junto dos sprites, mais abaixo
 
 /* =========================================================
    ESTADO SALVO NO NAVEGADOR (localStorage)
@@ -742,7 +768,7 @@ function carregar() {
   return estadoInicial();
 }
 function salvar() {
-  try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) { /* ignora */ }
+  try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) { /* sem espaço ou sem acesso: o jogo segue, só não salva */ }
 }
 let estado = carregar();
 const xpNecessario = nivel => 30 + (nivel - 1) * 15;
@@ -792,20 +818,20 @@ function tocar(tipo) {
 }
 
 /* ---------- NARRAÇÃO ----------
-   Cada frase que o app fala tem um áudio pronto, gravado com a voz escolhida no
-   "Estudo de voz — Educatata.md" (uma voz de IA criada para o app, que não imita ninguém).
-   Os áudios ficam em poucos pacotes (midia/voz/voz-<grupo>.js, um por tela ou jogo, com os
-   MP3 em base64), que abrem também sem servidor. O código de cada frase é calculado do texto
-   (chaveVoz), então frases iguais usam o mesmo áudio. Se o áudio não existir (ex.: só o
-   index.html baixado, sem a pasta midia), a frase é lida pela voz do aparelho.
-   Há um canal só para a narração: uma fala nova corta a anterior (ou espera a vez,
-   com fila) e calar() para tudo na hora, ao trocar de tela ou fechar uma janela.
-   Assim duas vozes nunca tocam juntas. */
+   Cada frase que o app fala tem um áudio pronto, com a voz sintética escolhida no
+   "Estudo de voz — Educatata.md" (criada para o app, sem imitar ninguém).
+   Os áudios ficam em pacotes (midia/voz/voz-<grupo>.js, um por tela ou jogo, com os MP3
+   em base64), que abrem também sem servidor. O código de cada frase sai do próprio texto
+   (chaveVoz), então frases iguais usam o mesmo áudio. Frase sem áudio (ou o index.html
+   aberto sem a pasta midia) é lida pela voz do aparelho.
+   A narração tem um canal só: uma fala nova corta a anterior (ou espera a vez, com fila)
+   e calar() para tudo ao trocar de tela ou fechar uma janela. Duas vozes nunca tocam juntas. */
 const PASTA_VOZ = 'midia/voz/';
 const PAUSA_ENTRE_FRASES = 200;   // ms de silêncio entre duas frases da mesma fala
+const PAUSA_ENTRE_FALAS = 350;    // e entre uma fala e a próxima da fila (ex.: "Isso! Triste!" e o mascote interpretando)
 // pacote de cada frase ("grupo:código,código;grupo:..."): a linha entre as duas marcas é escrita pelo script da voz (não editar à mão)
 // VOZ_GRAVADA: começo
-const CODIGOS_VOZ = '';
+const CODIGOS_VOZ = 'aparelhos:005db207,01560bbe,025a86cd,059133c0,0a04c531,0c37fbe7,0da18314,0e132c90,101cd688,109203c5,1130b359,12c60dd1,15f965e5,17e6b039,1a7b382e,1beffdb4,1e81f5af,262c7aa4,28454b8c,2b3d7c34,30443058,3942642a,3a678dcb,3e52f04f,3fc1a3c3,3fe21220,3fe3cf94,427f4fa2,43c0d3ae,45bd46d4,462df85c,47027c91,546343d2,589eba59,59142532,59a6141b,5a063e1d,5a216c13,5bc8438c,5d8a710d,5f2238ec,5fe760cc,64af7e04,65aebfbc,6630913a,66d5d7a6,6722706f,677f4f1a,687c30b5,6ab1161e,6b8ba515,6df161ae,6dfbf923,6e876710,6f06a9da,70cd28d5,70ed5a3c,744cb579,7a35134f,7f5a39e3,8144689b,827e0ce2,83ab135e,864f1af6,8864e1a2,88858b0f,88b46274,88c09b9f,8a7c02b7,8d1e946a,8ebba5cc,94536ece,94560251,94a4c252,94a95529,957a9de7,98ceaa3c,9a05b141,9a5ae001,9b7d218a,9bfcf6ab,9c6363e5,9dfdc3eb,9ef1f24e,9f019fa3,a20d51b8,a22d9f3b,a8731856,a8dc875f,b5c1742e,b64b141b,b881b862,b9f20685,baf20818,bdd22f97,be486bb8,be4eeb8f,bfada012,c42550f8,c6aa377f,c7e13f03,c855c725,cc71259c,cd9e3967,d102b03e,d1b53994,d215202c,d27d9e95,d69902f8,d950bb0b,dcedebd7,df0ea757,df7a9d49,e097e194,e30ec8cc,e5bfe5c0,e718a0b2,ea5a0f5b,eca3ebf6,ef28b4e5,f0c68d48,f1a51a6b,f37380bc,f4ca55e5,f5ca5778,f802c63e,f8ccc651,fb753e07,fcaec8c2,fd325626,fec7c4b5,fee764d6,ff922337,ffbbc37c;atelie:01f90765,032a45f2,036a93c5,046a9558,05000824,0609a531,081cd08d,09aa56aa,0f9cf92c,10c51454,115847d7,128ce77f,159eb989,169d0431,16b6e982,18b52e17,18eded88,1a5b776e,1bb6f3f0,1bbbc19e,1e49ed35,1e9ec7b4,1f49eec8,2133d73f,2342130e,257233e1,2633df1e,26a1e5f9,272d4b1d,29d22ed3,2a65e166,2ab70b8d,2ee53906,3097c809,30e0b289,31f5e1a2,328cc6ac,344a250b,395ec2bf,398cd1b1,39e54a57,3b838783,3ee5ad45,41cac5c0,460dc51f,463d0e63,48839bfa,491f74bc,4b0dccfe,4c914553,4db973eb,4dffb044,4e0cf1a1,501f7fc1,51459fd3,533d22da,558337f3,591d8e9e,599159ca,599afa62,5a6745f3,5c9aff1b,5d881d38,614cf9af,62834c6a,62e50e29,664d018e,669e21e4,694da3da,69dc9e35,6adc9fc8,6be51c54,70df12d2,722dc785,732dc918,735cbfa5,73df178b,745cc138,7474eaf5,7574ec88,76f06722,79f06bdb,830b97b3,838a4916,84d21cdb,88295873,88e419ae,890fb1f2,8b56acdf,8c0fb6ab,8e0f4722,9056b4be,910f4bdb,91258889,92deeb3c,941c12d9,95296cea,95bd46e0,9ab17a5c,9afd8c39,9b52fdac,9cb2dd65,9d1c2104,9d7edeff,9dad2e76,9db2def8,9e21bad0,a0f53974,a29d0eb4,a3e4af90,a3fd9a64,a4995ab6,a4bd5e7d,a8a147eb,abc0cb0f,ade919b6,af996c07,b0c0d2ee,b2e4c72d,b5e449db,b72625af,b83f3140,ba40adc6,bbbe032f,be0df57c,c04b512c,c0be0b0e,c1de0d6f,c4506066,c497d392,c540bf17,c6de154e,c73f48dd,c797d84b,c8aafda2,ca196de9,cb696845,cd3bfc83,cd49f609,ce24b93a,d569ec53,d64a0434,d69cd907,d6e937ba,d7981912,da3c10fa,da981dcb,e26a00ca,e6597e4c,e89d7129,e8d56bd3,e937e4ca,ed598951,eecd5c66,ef525493,f041ba2b,f0d3da1a,f1267290,fab94c32,fbfff9f9,fcaa4233,fd149d32,ff099a2c;balanca:0cdbba25,0ce03753,0ce1a0ca,2ade27f6,2d8eb9f5,3907806a,390bfd98,3b18ccb1,3b1d49df,591b3a82,5b0e71b5,6611dd0d,6a95da25,6cecfa4d,7b827f3a,8cd67377,8e7a0aec,947b58b3,aad4641a,aad8e148,b9114446,d52ef1fe,d7ebe573,d915f3d4,db13b863,e6b879f1,f2b56d79;caca:001a8097,01ba7c63,028a170b,0294502f,032a4869,0420cb50,044f172e,0702e473,078531f5,07c05867,08c92414,098e8f26,09e64eee,0a881395,0b37e7ff,0b9f816b,0c275cf9,0ce3fd20,0d427ad6,0e6c2fac,0ebbd4d9,10ef59fb,119b6c51,13af387b,157ba553,1588a228,16276fff,166f14d6,167d75fb,1732fce8,17508955,175f09c9,17758a71,178d63d0,180164ff,18ecdbd9,195e018f,1aeae6f1,1b290081,1b35c5e9,1d8f993f,1ddc62c4,1f08c5b1,20efa692,21b74d71,21eb92c6,252db9e5,259bef24,25e299c7,25f17e8c,266e4111,2805376d,284c36cb,289e0f4a,28e50383,2bb1aa0f,2ca26b95,2e42fbb8,2ea45a52,2ece85af,2ef96861,2fb7a7d7,30c59069,3239ea94,32b77bcb,32ed4f67,359ca6c8,3613d3fe,36deb87b,37474465,375cd019,37abbb20,3a1f6791,3d1f1d76,3db8f4ee,3f708027,4057f909,40ddc009,43bb7020,43ee9b21,4424dc40,44815d54,4599e257,463d95f3,47306aee,481a04e3,48723a84,48b5f20f,4b1bc979,4b1cba6c,4bccc860,4da94a60,4df81bcf,5140781c,52698c4d,526edc6b,52fac703,53018450,538fb512,53aee171,546c11e1,55c3bd99,55cb76d6,5624c37b,565b0aa9,57b3079a,57c8bc5e,5828ab2e,58d23abc,59415692,59588335,5a7a1aac,5b08e292,5bfb70c6,5ced7434,5e241c16,6180689b,6205ebe8,629acfb1,66abeb6d,66dbf3e5,66e64aa3,6798ef83,67ff9580,6903f301,6923f9d9,6b57ae75,6d666f14,6d733b07,6db1c815,6e5ffdf5,6f216a9d,6f5e20c3,704c8ac0,71408f78,715a190a,71a73a1f,7215c23b,73721636,73b673c7,73d31385,74c0e991,7783949d,78924946,79b3eaba,7a707388,7aaf9a5d,7b253e97,7b790ccc,7c4d19c6,7d7a869f,7ea59947,80525dc5,808d4a8c,810693af,81156308,81605991,8250de44,83737523,8424658e,8723fa2f,88ca48a5,89a483ea,8c964b6d,8e034ccd,8e135369,8e204210,8f33560c,90d71da9,916c4aff,916dfb7a,91739a65,91f4c3df,92948bf2,9391136f,94529b79,95463df9,955ef19f,9579d4d7,95fe5ed1,964a7b8e,96aa552b,96e51876,9758f2bb,980ff5bb,99694905,9d07f1d5,9da2247a,9f295641,a2ec3a47,a404ecd5,a63a6b6e,a7183531,a78c4b7d,a871fcb4,a9437359,aa599066,ab58c43d,ab65c448,aba0d48f,ac841e0f,ae0cb1b9,aea4c8d3,af63b7dc,b0570158,b1b25675,b23eff3b,b265c258,b4839788,b8183cdf,b81f5d3c,ba227e5d,ba5a8201,babb8407,baf5247b,bb8a0652,bce8e385,bd51f0db,bd7fff8d,be539cda,bf478b41,c1ec832d,c2fa7e6f,c540406b,c583e936,c6229e2b,c6e1a9e1,c8d343d1,c9911d78,c9af68ae,c9b84e45,ca972f5b,cbf6ff34,cca7d9bf,ccdf7c3f,cce1f87f,cd9bd3e7,cdd5bccf,cf98762f,d04dfa79,d0b42e47,d19dcb82,d351d18e,d35e3800,d3d0f798,d406e0de,d4799987,d4d6dc16,d5a682f1,d5e39a54,d69ff3f3,d6d0da0c,d6e5b3b7,d6ec2a4e,d7494c43,d78072a2,d81f7e2e,d8787994,d8911f6f,d8c7c45c,d993a03b,da20c68b,dc603cb5,dd145b28,dd2313fd,ddeb8ae4,de2e3ef6,df3f9b61,e0219700,e0268459,e2ebe093,e39a1e75,e40550a5,e455036a,e4776283,e4bb0829,e7c21621,e899e43b,e9496d94,ea670931,ea770cf3,eb1f65ee,eba1455b,ec038e07,edf73efa,ee144b43,f100298a,f34105c3,f4a41beb,f4d10291,f4e5b624,f6fe335b,f71e5028,f76ada47,f7d53f7b,f87bc17d,f9f2cb17,faa26b36,fb679124,fc12e18a,fc3188d0,fc4c3830,fc4f18b6,fcab8977,fcc4602b,fe11b26d,fe7ec86a,febe9b1a,ff517764;caderno:00a0ddfc,026bf266,02f4bd34,030cbf64,05a6729a,062a4aab,06c3962c,07254f54,07fb6605,0a0c576f,0a549607,0c3b3f6a,0dce0564,0e453383,0ecfe35b,0ee67973,0fd9c0ac,15920a10,19f0d833,1a6447d9,1afe38d7,1cbe5f71,1cdf7668,1d8c885d,204cd75a,2197d246,22224af6,266c2231,276e583a,27f8a8de,29a0f02c,2a696d7f,2ba6a361,2bcd0b1a,2c3e6797,2c7cfd9f,2c95b539,2dde7554,2f6a47ff,2fa5055e,3055c2b4,30cdd3de,31a0a996,32334a2b,3265672b,33dd2853,34c64c80,36556963,36b15579,372b41d1,37fd4d14,38045379,38c910e9,3b4fe45d,3ba3dece,3ba88306,3e66bf1c,3f700e50,3fe3f27e,4109f626,43a66e45,46333f19,46ed7693,477e2ab6,499bad20,4ab96f32,4cd59f2f,5040deda,542a3817,54f231ec,54fc055e,58187da9,5a8009da,5b0adaad,5ce3cfc5,5d4298d6,5e216f7d,614926aa,66688037,6a5b4d54,6aeacf42,6c9e21e0,6d91fb1d,6e481011,701d0901,7173170b,740a20b7,75346ce6,757a55ca,7599095d,7a83da47,7bb16b74,7dbb8636,7ef7bd4b,80540718,81c45b44,81d04c6f,8457c89d,848d7710,872f18ec,88304c2a,885337c1,89198e8f,896a3bd5,89e1ca96,8a8f9a79,8afdcf9d,8b2ba6bd,8bd0a931,8c517d30,8c933017,8cb520b3,8d00ab61,8d67bf62,8d71eb92,8e128a7a,8e6d1aec,8e7f1483,8fe96f25,9105f1c1,9371c10b,93b11d7d,93ed3f9c,94a4e372,95868cca,97c69a6e,9b877505,9c08d616,9c45d3ac,9e577715,9f34a222,a0390e05,a17547a9,a27e5874,a3a5d907,a4247f67,a45f09d3,a47a9123,a488ee96,a6892579,a6e52e06,a9687f0c,a9ea30ee,aa1fce2a,aa35ea5e,aa4d4d02,ac99ae7b,acfcce52,ad698d12,afe2a0df,b02502ba,b1812dae,b5559d9b,b65d97bf,b6859252,b77b434b,ba47319a,bca1d61b,bdba1859,c0ddb1b0,c16c4247,c2c59ee1,c43b8548,c4c16404,c50e0081,c67c0326,c688cf19,c7108554,caa32159,cc49b6d5,cc761649,cfe625ee,d12eb5b3,d4b86b3c,d565fc04,d7e57171,d9e3b080,da69110f,db269f4b,dcbf446e,dd591bfc,dda672bc,de2f5ecd,de88cff7,dee579fe,def245f1,def2f9e4,df274928,e0b5730d,e0e0f6a5,e279f0a3,e2873ad7,e2c3083a,e4fec5aa,e7275cb5,e73986da,e74561dc,e8f369b4,e8f3efc1,e94e40b6,ea8b465c,eb0f6a6a,eb0ff41e,ed8d5496,ee4d41de,eeaa8747,ef185101,efe0d117,f0c0f91a,f125c10e,f22cc872,f71c9445,f855f2b8,fae3677b,fae9386b,faf2b140,fbe7e8b4,fca05b79,fff5676e;conexao:02020a1e,034d0246,04b2b8cc,05838516,05f441cf,07725c65,080d0006,096c8ac8,0b3d6401,0cf81d5c,0db52433,0e12f724,12449c62,12966372,14d7426c,169d1695,179a1791,17a40687,1a8e514b,1aee924e,1b49081a,1bfa17a1,1de9bfdb,1efd61c1,21a2ffa5,21b189d9,2279a494,24410f0f,2574e1ee,26fa5e56,27b26558,281fe70b,290a41c0,291b4522,2ce1fd3c,2edba396,2f27dcf2,2f4bf2e5,30510bfb,31ba383c,3210ffaa,32a859f6,35f4b85b,367ec58f,37428961,3805529f,3885f054,3d661153,3f3fbb8f,4113d287,4172463d,42ccd7fa,43b32620,46a9d6d1,4abe277e,4aeb6eae,4cd0a2e1,4eb24598,4f233438,4fb2f7eb,5096c781,5136f362,53da4f4e,54e285c1,5516d66d,5525aedc,580de571,58a3a76c,58b2b9d0,59218a62,5a50a872,5b95db96,5c0e9fd0,5d614793,5e517f7d,6244f19c,6415c0ce,661f4433,673271e5,6a56c1f6,6b973e8a,6d23f449,70879ab8,71aa4809,73b26b49,749d1458,74f98ea9,759bc5a3,78ec4d78,79f6a33a,7b9efbd5,7c7edde9,7c835e75,7ec1aa67,7fb1512b,8289eec1,8b1b0f4a,8b4f6f71,8d2e7190,8da3bea1,8eadcbda,90cd69bf,90db461e,91c7bd86,91e1d1dc,94747ac4,97e62b52,9881d7a9,9b0ec194,9c6f89da,9d24b648,9fa2968e,a0c590b2,a7179a92,a9599355,a9d17019,ae973994,afddbd23,b00d3eb2,b4d6e58e,b8737a4b,b91b3aee,b9a421fb,ba2e05c2,bc750902,bebc38a2,c0787ecf,c09e213e,c15aabfb,c1eaa8bc,c288a92e,c3d0769a,c43ee69e,c44036b0,c4821cf3,c4f4abf4,c5028139,c502f1d5,c5d96a5d,c601d86f,c6ed736d,c7445ed9,c7989a68,c8309146,c901495d,ca56dc28,caa5f364,cbcf0f8f,cbd243aa,cc31cff8,cdda97c3,cfeab674,d199a6e1,d2e2d1a2,d2f8c238,d349c304,d3c33a8f,d6d63721,d724af37,db899f0d,dcd77b5c,dd3d46d0,de0a075d,de159807,deefa91e,e089bd71,e416b6ac,e5c14248,e5efb7d7,e6e2f5a4,e7d64d94,ea26ed10,ed62e782,eef2889f,ef959fa5,f29aade9,f3b5225c,f4ba3ddd,f639a2b2,f6ae6832,f6b1d6d3,f9ed1a91,fa8a31a5,fae6d5e0,faf70f39,fcae5588;conquistas:002544c2,00d7a2e3,02922fb8,02b7832c,0315d219,03ea5732,04b50030,0db63945,0ef439f8,0f2397a5,10b1e2f6,10c67261,10f8abb9,143738b1,14b5db14,14b7716b,167105c2,17174dc2,1799a095,1caaae58,207548b7,2239dcd5,253719bd,258add1d,258af582,2650bbb4,29938808,2b30ed3b,2b5c167a,2b9e86b3,317250a2,31dc9d58,326465fc,341ba7ed,3519485d,36308bca,36a21df5,37caa305,38cba37b,3968c9ed,3bb4a5bc,3f7ce31b,40cb6889,4148cd80,45afaa84,4603614c,46615f47,495720ab,4b89e7cd,4d80c429,50226f69,50c3d9ae,547d5e3f,561006c3,56156f4d,57b7e8f1,57c81562,59ed69ca,5a3f1eef,5b3c1679,5bdd10de,5c485e34,5c7b94a1,5d6f22e4,5f1b790e,642f8d20,64c14d25,65acc9f1,667ecbe3,681ab4c0,683ae717,691e48c5,6c5a4227,6e485ac2,714c3af4,71ee224d,772917bd,787c977e,78af929f,79bbdb05,7ad19cb0,7b602e64,7bf986a4,7ff776cf,80ef58eb,82800345,843189ef,87c38e85,8b1284c9,8b61be79,8e7eb022,90aca757,95b8f1d5,967875b7,96ef03de,97e5c2dc,98dfaac3,9aad1e3a,9fe348cd,a0883e18,a0cbbf77,a2d4c44a,a568d509,a601ea52,a6a50495,a735bee5,a7aa8924,ab86da95,b4867c08,b663b281,b6ae1ee4,b881ec19,b8db7184,bcc84904,bd13369b,c03cd2e2,c1dea2f5,c214dc41,c27d48d9,c30aa8d1,c395c1a7,c5b7f281,c5c0bdc4,c7e09c33,c96f6876,cb8ce16a,cd180a59,cdba04b1,ce160dc5,ce68be44,cf5abd07,cf7fdc7d,d1654302,d3194542,d3572048,d4481c4e,d61ae3f3,daa84987,dafbdad3,db70f69d,dba233a7,dccd075b,dd649b1d,df548739,dfebf50b,e0e5f7f2,e1d80661,e2914422,e3fea466,e6052f54,e6be58d9,e8b8f899,e8db178b,e954b4e7,e9e98f9f,ea7ac1fe,ebad33a3,ee54cc0b,ef3f1a70,f0ddd92c,f1749ad5,f29a675a,f52cdfb1,f5d702bd,f5f98cba,fa59da38,fada5aab,fb0a0829;geografia:001d9c6d,00f9c7d1,0a6f4ff4,0d4d7050,0fdc31c7,1044e66e,128fd321,12ea80a7,1507492b,16d400cf,18b389a0,198dec17,19e10ddb,1e6e683b,1ec80ba8,1fcb9927,20991f88,21fda5cb,22d5ad92,242a44ea,2515dbbc,2add89e1,2e81e33f,2fc40c10,352b6939,3603df7c,39068731,3f6dd0dc,3f82c76a,40d8d3db,417d00dc,437936bd,446517c1,47b685d3,482872d0,48e37811,4a7678e3,503896ba,507e9de4,511c849c,51a7d6d7,51cb2dd5,51fe292c,54f6206e,55173d74,561c7a5f,5995a3a3,5ac678b5,5b4ddb3c,5c5e3e53,5e6c9cec,60f3f42f,626b5d9b,665179b1,66cfc340,66e6af87,6b45aa08,6da9da46,6e66f6a5,71bd10e3,71f22a43,722028e7,73a236c5,7502ff29,75132856,7599c167,76f5e56a,7c39eacd,7f072e1f,8001a00c,82792897,832d2e8c,8341d823,84bf3c7b,862fe3ab,87b3c59c,894eae29,8af445fb,8b1cd49d,8e69e4a4,929b1104,941f0ab9,95376573,99f2252d,9c6dca85,a21fc4db,a293b237,a3f7e416,a4378e12,a4c84a78,a552142e,a7f2520d,a9049170,aa6f71b3,ad148d51,af3d5ec1,b0271018,b1945b6a,b40c69df,b753f467,b82b71e4,b834e17e,b84258f7,b97feecf,be8ec204,bf063659,bf7d54ba,c0c783d9,c2127981,d23d184d,d3a2c5ef,d482a808,d9e48851,dc9d80d2,ddbed490,e2d744dc,e353586b,e514e620,e523f238,f04161df,f0b8ddad,f12ee1d7,f2cc6e7e,f46fd088,fc5a6d45,fd0900e5,fd0fd7e1,ff88468c;historia:0cb7dcce,0f2d36ac,17057430,1770e488,242bb7d8,2a7ac54f,2bb82d8f,2d5246a2,34cc9b8f,38d6769a,3fd4fcc6,41634f9c,46866262,4b15b980,57a225b5,595d93bf,615b1024,61c1675c,6c5bf9bf,6e2d24f3,72e2fbe2,7603b7fa,7bf405c4,7f617ac9,8d8cb1eb,9192bce9,9928950f,9b6086db,a2d35a29,a603b650,a6f7c5cf,aee8e474,b11cfd1c,b3632c49,b6fc86b4,c678a053,cab1ba9f,d059a1ae,d254a8aa,d5e3d4e9,d6f63a20,dadcb560,de7b3d74,def376fe,e4df02d3,e872ac6b,f15d9cf4,f365d650,f4abcadb,f5b0e1b5,f83f7905,fc96ed71;inicio:027d7f62,035b8364,038a8f64,03d4db68,05b1053f,060108f4,07454ee7,080e747e,0863c9aa,08884569,0bc261c1,0d3b42e7,0d4d9893,1240ff35,12e4f0c4,14ba3587,150bb8ae,15f97adb,177c0ba4,1ad88e0c,1c41ea55,2018874f,20edee88,223f8cea,25f18562,2740fd16,27419004,276daff4,27819c51,28f08b69,2b886a11,2bc9e358,2dc44ebb,3069c6c4,30d7197c,33059a87,3516faec,35759768,3689e3df,36cb3fef,36e08127,37dcc123,39f07cc2,3c1c4bb4,3d13fad5,41b40da9,4462ced1,45b07abd,46bc2517,471dd4a1,49105772,499384f7,4a3c62c0,4aa90447,4fff80c7,50b7ddec,52f6361c,53822915,5596b2b6,56cb8c5e,574f0137,5ef86404,61b35701,629c409a,642cb7b1,64cf26c4,66213437,6989c109,69b38864,6c3459b2,6ccf55ce,6f093eb6,70de27cf,714a8fc3,72ec8708,73b428dc,75694ece,78166deb,7a819990,7aadd5ee,7cc51422,7ed5cfa0,7f1ceeb5,7fee201d,81e67bd2,859880fc,868097d5,8921c227,89b877b6,8b962e06,8bc4be93,8cb7bcef,8cbbbb23,8dc55f53,8dd87922,8e4de7bc,8e5153a2,8e8a8925,8fd6d22e,90d140bc,91a3375f,92104b47,9250afc1,95ecb14d,979b43be,98f47b70,98f8f001,99f1969d,9aaf21d7,9fb64957,a013a5fd,a1f8fc01,a24d54c7,a2cf4686,a3478792,a61b9c12,a63fa684,a8390daa,a8c365e0,ac0a32c2,ada69720,b295fff2,b5f0e061,b62efeff,b6d0ca5c,b744b986,b8ba5d17,b9e839c4,baa9a5e3,bb45e2d6,bb560f7b,bc142d37,bc288033,bedf4163,bee92315,c0c30caf,c205e739,c5f76957,c654c39e,c6b1f799,c8b6e977,ca5a126a,ca674336,ca96ec67,caedddbf,cc8869c2,cdd369dd,ced45f17,cfcc29fe,d1469239,d36b5808,d6bbe984,d6eba231,d731331c,d7700f3c,d801b9fe,da929ece,da93c5b6,dc1a3406,dce936d4,dd090e23,ddefeb45,df0a81cc,e0a561e6,e1184573,e18ed0d3,e1fa094f,e2449c15,e297faff,e35a692d,e5b5a511,e7e2bb95,e82cdb40,e8c35729,eb0d81c8,edc3cd16,ef384e54,effdbca9,f0705179,f21a7a29,f47ecb42,f561325e,f7cdc6bb,f9d869eb,fb25d0c9,fb2d9d24,fe1ead17,fea33f38,ffe75f69;maestro:0f8e41d5,109edb7f,2a96019b,4e898952,5695be22,6a53390e,6c2dc466,7764a3e8,85397f46,938728e1,9b364890,9e042431,a51b9585,ab312874,bd4acb25,cb63c9ed,d1667a51,d5c71381,da0c4bb9,e32e892a,e4ccbc8d,ecdea4cd,f597a38d,f6bb436b;memoria:0039beb3,00d11c1f,00e919d5,01e91b68,02e91cfb,03e91e8e,04e92021,05e921b4,05eac1c6,06045965,06e92347,070fc2b0,07fe9280,080fc443,08fe9413,090fc5d6,09e3c268,09fe95a6,0a0fc769,0af91d60,0afe9739,0b0fc8fc,0bfe98cc,0c0fca8f,0ce8d410,0cfe9a5f,0de8d5a3,0dfe9bf2,0e0fcdb5,0e450db0,0e864bd7,0efe9d85,0f4a9b37,105bc9f5,109e7ba2,119e7d35,129e7ec8,12d8f36d,139e805b,13c18982,13eb1dac,13fea564,149e81ee,14e8e0a8,14eb1f3f,14fea6f7,150fd8ba,159e8381,15e8e23b,160fda4d,169e8514,16b48e32,16e8e3ce,179e86a7,17e8e561,17eb23f8,17ee3072,189e883a,18e8e6f4,18eb258b,1992c784,19e5bec9,19e8e887,19eb271e,1ae8ea1a,1aeb28b1,1b5f52d1,1b82133d,1be8ebad,1beb2a44,1ceb2bd7,1deb2d6a,1eeb2efd,1f208ba5,2137c179,224af179,23529441,23c9f576,24c9f709,25c9f89c,26c9fa2f,26d56b5d,28fa3f5c,2919ac10,29cffae0,2e380a10,2eb7e342,2f380ba3,2fb7e4d5,2fb8647a,300ca0d0,30b7e668,310ca263,31380ec9,318738c3,3198172d,31ff3967,320ca3f6,32299e54,3238105c,32638c24,330ca589,33207793,333811ef,3373a6b9,340ca71c,34381382,35381515,360caa42,367c7d12,36e627f0,370cabd5,377c7ea5,37e62983,383819ce,387c8038,38cb9b9b,39381b61,397c81cb,39d13f61,3a7c835e,3b20842b,3b7189ad,3b7c84f1,3c0cb3b4,3c7c8684,3d0cb547,3d208751,3d7c8817,3d883da6,3e883f39,3f208a77,4117ac9c,41208d9d,41219302,42219495,42e63ad4,44e63dfa,4586b7d3,45ac8fbf,45e63f8d,46c6c63d,47884d64,48407124,48884ef7,4a757ad0,4bd09400,4cd09593,4db169a2,4e6ffde5,4e76b737,4fd09a4c,4ffb8c46,509c76f1,50d09bdf,51d09d72,52d09f05,52e7a7ee,539399d0,53ad3156,54ad32e9,5570a592,55d0a3be,56d0a551,56eff71f,58438e46,59438fd9,59ad3ac8,5a43916c,5a8af78c,5aad3c5b,5b4392ff,5bad3dee,5c339127,5c439492,5d251bf7,5d439625,5d6c978a,5dad4114,5e4397b8,5ead42a7,5ee642e5,5f43994b,5fad443a,604338c7,60ad45cd,60e96960,61a95549,61e96af3,61f22644,6283fbd8,62e96c86,64076467,65697c92,656be333,65d4b693,65f39ee0,66697e25,66e972d2,6763f5f5,67697fb8,67e97465,6869814b,696982de,69fceaa3,6a698471,6b539b64,6b698604,6be02e6f,6c698797,6d377cdc,6e271aa0,6e3c7be7,6e698abd,6e82e05d,6ea452d5,6f1dcd00,6f271c33,6fec0a0e,70271dc6,70dd6c30,71271f59,71507e3c,71e9e4d7,722720ec,72507fcf,729c5236,7327227f,732f9014,739c53c9,73e19890,743f91fb,749c555c,75508488,759c56ef,7650861b,775087ae,779c5a15,78508941,78663c5f,79f45ed3,7a508c67,7b508dfa,7c454543,7c508f8d,7d93dc93,7e6430a7,7e819574,8187be25,82655cc2,83e140a0,84e14233,85809b17,85e143c6,85f04e50,86e14559,86e383f0,86f04fe3,87e146ec,87e38583,87f05176,8837529f,88e1487f,88e38716,88f05309,88f291a0,88f7ca77,8935055c,893c52a8,89e14a12,89e388a9,89e5c740,89f0549c,89f29333,8a3506ef,8a3c543b,8ae14ba5,8ae38a3c,8ae5c8d3,8af0562f,8af294c6,8b019f50,8be14d38,8be38bcf,8be5ca66,8bf057c2,8bf29659,8c01a0e3,8ce14ecb,8ce38d62,8ce5cbf9,8cf05955,8cf297ec,8d01a276,8d350ba8,8de38ef5,8de5cd8c,8df2997f,8e01a409,8e350d3b,8e629286,8eaa63dc,8ee5cf1f,8ef29b12,8f01a59c,8f350ece,8f97613e,8fe5d0b2,8ff05e0e,8ff29ca5,9001a72f,90351061,90e393ae,90e5d245,90f05fa1,9101a8c2,913511f4,91e39541,91e7f175,9201aa55,920ee7d9,9335151a,943516ad,949697a0,94f2a484,95f2a617,960e4682,96678b81,97e5dd4a,98129a90,98e5dedd,9901b55a,99129c23,99160181,9a01b6ed,9a06e740,9d9560f3,9ec87669,9fbfae71,a112a8bb,a18284a0,a212aa4e,a2828633,a312abe1,a38287c6,a412ad74,a413838c,a4244060,a4828959,a512af07,a59e3d14,a612b09a,a6828c7f,a712b22d,a7828e12,a82446ac,a838fd44,a8828fa5,a924483f,aa2449d2,aa327689,ab244b65,ac8aacc0,ac95bc3c,acdded6b,ad276d46,ad829784,ae24501e,ae829917,af2451b1,af27706c,b02771ff,b291ed66,b2f2f1ec,b334b8cd,b3f2f37f,b441f285,b44f9062,b5732321,b5e94ad3,b6f2f838,b7f2f9cb,b8f071fd,b8f2fb5e,b9593547,b9f2fcf1,ba234e4c,bd0fc730,be0fc8c3,bf0fca56,c00fcbe9,c10fcd7c,c1d12573,c1ff22a2,c20fcf0f,c273949c,c3710960,c373962f,c49ba94b,c4af7f7a,c6739ae8,c6ae8f3a,c7739c7b,c819c675,c8739e0e,c9739fa1,c9878376,cb0fdd3a,cb9027be,cb9490cb,cbdd5972,cc0fdecd,cc73a45a,cd73a5ed,cdb3c0f0,ce8c4c0d,ceb3c283,cfde0770,d0020abe,d0106590,d0e984bb,d1b3c73c,d21068b6,d2408620,d2b3c8cf,d3106a49,d3b3ca62,d4106bdc,d441548c,d4b3cbf5,d5106d6f,d6106f02,d705412e,d7107095,d741f4e0,d75e061c,d7b3d0ae,d8107228,d91073bb,d9599e08,ddff6d80,e1ad40f9,e1ff73cc,e29bd545,e3ccecf5,e3ff76f2,e5f2e0f8,e7ff7d3e,e984f723,eb7a415a,ecfc40a6,ee15fcdc,f299002c,f50715d6,f50ca079,f83895fe,fa5932a4,fa8f82b6,ff40b663,ff9e1b7f,ffe91842;mercadinho:036da3b6,0587d611,05886bd4,06972c89,07ba3e14,0d7bbf6f,0de88f01,1065e62c,10c4ad6f,11b2b08c,15a273b1,15e3250c,1954d2e6,1a69fef4,1ce28a42,1f53a1af,20d82f72,2447123c,25343c05,259f6766,277ef179,2a5cbc6f,2d02a1bf,2f81fc96,2fae65b4,30f9c7fe,3108e17c,3192225a,3736dc0e,38b19fd3,398a8677,3ad4cce1,3bf35d88,3c1f4eb8,3cde09ee,3f780561,41fa77c3,42248f43,4270a91d,42fd32bd,472d914f,48bb8d4e,4ad3c2c0,4aff7d25,4c7b2963,4d415b19,4dbbce3c,5221f1da,52fa4737,539e7606,549d4cd0,552d7553,569169a9,58abe735,59fa23c1,5a1ab25c,5a1e88bc,5de9a5a3,5deca861,62376a03,646fae0d,6acbccaa,6afc6b2d,6b0d43ae,6b58ed88,6c5646e0,6f5841f4,6facd531,710a05aa,72a64122,72d760d0,735578ad,740c7923,76b3e7fa,76e192e4,773f370f,7ad66970,7c57de12,7cbae7e6,7fe5833f,80ea3eb0,8614e161,8d336cdb,93ad1e41,93fe334e,94d039cc,953f0316,95d8eb2b,97fca55c,9f049a54,9f51895b,a0024cd1,a0daaefa,a3b9971d,a4b16a7c,a53a0a02,a5e8d649,a7dea1ba,a85aebed,ae6911fd,aee17586,b20d8064,b2e8e999,b598bc4d,b7ea6d16,ba1870d5,bb3c6720,bc7487bf,bcfaf413,bcffb057,c0d8057f,c64eeb01,c6e4f500,c75b8309,c78fe5eb,ce49b89a,cfa3d83e,d162ef8d,d2038430,d35ee164,d606c608,db4e7ee9,de91e105,dfff2cd0,e1a048df,e5c1c13b,e7545027,e8a72bf9,ea0ffc50,ea62285d,f0bb8bc8,f1b6c838,f1d40526,f416bdaa,f7dafb15,f9edc708,fb6453ce,fc5817a2,fdc67a49;moedas0:020672b0,046d022e,06cb6a70,07a80c56,0df0135e,0f2499c0,12944865,16be50c8,1a0f3795,1a1c7394,1beeb050,2349624b,269ecb0d,27292486,2a736376,2b82a7d7,2ccef546,308e796c,310f01ad,335269b5,34fd8663,37558568,43da5fbb,44316fba,468902a8,48eb4aeb,4fc10933,500960cd,51133a32,51db4a11,5e1a37bf,5e734ef7,5feec17c,61c4b8e9,6277caf3,67a4c097,6b02585d,6d461119,6d4f870b,6fb31563,72a16a9a,74d025d2,7d9ff55f,7ee6feba,7faa00ca,833cbe03,85405e67,8aa35bc2,8f7def88,939a57a0,9502da62,976cc2ef,9bbeec26,9f561c16,9fd4b6bc,a10f95bd,a1455455,a1f08929,a21e7324,a25a4f97,a59aa161,a861b6c9,a87c028f,b3181df9,b3c45441,b5553f5c,b6a9e101,b9d0e359,ba3fa9cd,be4fc10e,bfe3c7c5,c0c5e5d1,c1354dce,c391016a,c55d3054,c75bd218,c7ad27be,c91c20b5,cb2d599b,cd6605cc,cde1ac1c,ce4fe6a0,d4eb1787,d9ba264f,da432c84,dcd40224,e08ad25a,e331918f,e38396c7,eaabdd38,f00ace5c,f2052982,f26f8eaf,f34d642b,f5b340b4,f65972ad,f777d99e,f8095ab1,fa5a8b53,ff392362;moedas1:02c8c16e,02d509fa,0605bec2,0660aada,0efcbaa0,12cf25ef,14f26da7,1b3719bc,1c71f8bd,1cb595c8,2142c278,23c419c9,23de658f,250efbe2,2940a74b,2e6d139c,2f26b741,304b99ed,30b7a25c,331c62af,34bed8d7,35334659,39b2240e,3a458dcf,3b075f53,3b462ac5,3d7e506e,3fe5f762,42b346b0,42be3518,4519d62e,468fbc9b,48c868cc,50ac609d,50d20751,556951d4,55a58f84,59284235,5abc0b95,5c9b8450,5e838600,5ee5f9c7,6384b1b6,64f73907,67d5f886,6eafc72b,71bbd5ad,72da3c9e,73ff3db5,7d68d5b0,7fc23bfb,7ff50f72,8b61ef9d,906ddd33,95719a95,957ed694,9dfc34de,a09b957c,a2012e0d,a28b8786,a5d5c676,abfb4daa,b05fe963,b3a49f64,b9d3a343,ba43fea1,ba77cafb,bf93d2ba,c1eb65a8,c500f505,c761a6e8,cb236c33,cb502fc2,cb819209,cc759d32,cd3dad11,cddaee8b,d71bd7fe,d8f76c6b,d97c9abf,d9d5b1f7,dc6bc026,dd1864f1,e015824d,e238a268,e6477561,e68d3378,e6b0dcaa,e928d68f,ee03cd9a,ee5a2e64,f0095708,f3c4f1f9,f3ce67eb,f4a9fdf4,f4f98da1,f602135c,fa0949d7,fa7db759,fb0c63ca;moedas2:00d8c26f,0170ef5e,01ad21f9,01b697eb,05d79071,064f03af,06ea885f,07ed1a5b,08d4adcd,0940b63c,0b5c88a9,0e3a0053,1226056a,13189862,18c88288,193dec7f,1d692974,23040ec0,2673bd65,2ad66168,2b690624,2b94357a,2f1fd65a,2fce2550,3070dcb9,30c7d198,3499591b,3940e138,39e16822,3c6c26eb,3db19927,3ff47401,4372ee54,438a3ccd,446dee6c,4731deb5,4a7fe0ce,4ac22425,4c8d2280,5300d587,5302062e,552efb2c,556b5cd8,56b098cc,590ac56d,60e3d91e,69d5655a,6dfeabf2,71140bd6,73ce367c,75a42de9,776d6f13,796b8c1d,799132d1,7e287d54,7faa271f,7ffaba10,837f3492,8883b662,88af9ad2,8c43dd36,8db66487,9015fd70,917f6a5f,926f63bb,971c3303,9866af8c,a7dd3fc3,af9e6126,b30a9185,b3359116,b446c1d1,b70d6360,b8de0c54,b9975c5d,b9d90c6c,bb474991,bc9cfcb5,c30d1123,c39f0ab7,c6bb605e,c6f792f9,c86bf387,ca895601,caef8d44,d4ba792a,d514c2ce,d5cc32e6,dfffa075,e4d5bc8a,e718f17d,e764cabf,ea53f026,ebc25df3,f020d268,f0ef5397,f42fa561,f440bd89,f69a1a0b,ffdb037e;moedas3:00676856,00daf0cc,06c0cb93,08bee89d,0aa31902,0efd839f,0f3a0fbd,0f4e1690,12ce9395,12d29112,12dbcf94,14ae0c50,16a67c8f,1b9739b6,1f5e270d,1fe88086,21eece41,237fb95c,29282bb4,29ce5dad,2b7e45b1,2c11c5b5,2c7a3b0e,357b5db0,35864c18,37309c43,37d4c3fb,3957d39b,3f485ea8,486da684,48806533,4a333bc8,4a9aa611,4d842295,4f809ea5,56be4d4b,5732aaf7,58ae1d7c,5a9e0f86,5de84e76,640dd5aa,6483ecad,68727163,6b60c69a,6bb72764,725686a1,77a65aba,8335f433,8362b7c2,83941a09,84882532,85b6f4be,85ed768b,883daf12,8f2e5ffe,918f22bf,947e4826,952aecf1,9a4b2a68,9aafe529,9b19ab97,9e9fbb78,a13b5e8f,a81bdf08,abd779f9,abe0efeb,acbc85f4,ae149b5c,b21bd1d7,b25be9ba,b2903f59,b61327b1,b8b54967,b9e343d5,badb496e,bae791fa,be1846c2,c70f42a0,cc9dc8f7,cd04f5a7,d3028884,d5935e24,da1580a5,dbd6a1c9,dbe07f00,dbf0ed8f,dc42f2c7,e48257ac,e85e21ed,e8ca2a5c,eb2eeaaf,ec0cc02b,ed45ce59,edd47aca,f037359e,f319e753,f358b2c5,f7f87f62,fac5ceb0,fb2212be;moedas4:007720b6,01e9a807,046d41c4,06a2a73b,0c99f30c,1a5b44b0,1c108343,1c80dea1,1e53710a,2096a5fd,2179a2bb,25401273,273dd505,2b40a6e0,2dbe7209,2dca9fdd,300e5899,32640995,374054a3,3aeea3de,3f7df686,416acedb,42c83576,46050583,48edbcaa,49ff7666,4d525863,4e9110b2,52bba0ff,5432e3f5,56e6ddf4,5e8733a6,640d9bd5,645415e8,6505a16e,65229717,6815db33,6862e8e1,68740109,69680c32,750c05ef,75e06579,75e9db6b,766f09bf,772f4da7,79722881,7d07f14d,7d73f9bc,7f8fcc29,83fd954e,865948ea,8d712fff,8ee91158,90a9f39c,9c826dcf,9f9c49a4,a2f82dc2,a35319da,a4a42039,a4fb1518,a54c6abe,a77c6072,a8cc9c9b,abef29a0,ad7424b8,ae14aba2,b4cd7102,bd619e45,bef567a5,c0b688c9,c0c06600,c0d0d48f,c122d9c7,c5c191b6,c73549ae,c84b2038,c9623eac,c993b1f0,cdaa115c,d1e4640c,d1ece140,d225b559,d5a89db1,d83899c5,e231ef72,e5474f56,e5bad7cc,eba0b293,ec884605,ed9ecf9d,edc47651,ef973cc6,f08b17e0,f25bc0d4,f3dd6a9f,f42dfd90,f7b27812,f7bbb694,fc8ac5a3,fd1cbf37;moedas5:05c2663f,061b7d77,0796effc,08b18ba6,096ce769,0a1ff973,0cd120f6,0f4cef17,12aa86dd,14ee3f99,14f7b58b,1a49991a,1c785452,1e3bcf75,200abd79,254823df,268f2d3a,27522f4a,2ae4ec83,2ce88ce7,349fc73e,37261e08,3b428620,43671aa6,46fe4a96,48b7c43d,48ed82d5,4998b7a9,49c6a1a4,4a027e17,4d42cfe1,5009e549,5ac04c79,5b6c82c1,5f622e2f,61e7d84d,62a5e034,64fbfa31,65f7ef8e,674d2ad3,678bf645,6b392fea,6c2bc2e2,6f040098,6f55563e,72d5881b,750e344c,7589da9c,781d9722,816254cf,81eb5b04,83b0f048,847c30a4,883300da,88e14fd0,8abf7449,8ad9c00f,8b2bc547,903c01cb,92540bb8,97b2fcdc,97eece51,99ad5802,9a17bd2f,9af592ab,9d5b6f34,9e01a12d,9f20081e,9fb18931,a0450935,a202b9d3,a6e151e2,a9aea130,ac1530ae,ae7398f0,af503ad6,b6ccc840,ba3c76e5,be667f48,c1c4a214,c396ded0,caf190cb,cce160fc,ce46f98d,d21b91f6,d47723c6,d836a7ec,d8b7302d,dafa9835,dca5b4e3,e1fca637,e518fbde,e94d28c4,eb828e3b,ebd99e3a,ee313128,f232fde7,f76937b3,f8bb68b2,f9837891;moedas6:001221cd,007e2a3c,00d029b4,0299fca9,032643b1,0689d2f8,0707c5ce,0925760f,1005f688,11f341d8,146dc7c1,14a69d74,15feb2dc,194148ab,1a05e957,1a7a56d9,1ef9348e,21db39c8,22c560ee,22d1a97a,265d4a5a,27ae50b9,2e664b4b,311edc22,33f55413,34ef0d27,3731e801,384206af,3c2beaad,3c829f10,3cb23548,41bd54ce,41ff9825,43ca9680,493d46cb,4c6c6f2c,4ca8d0d8,4e69b31c,5048396d,5a422d4f,5fe1af95,62afe630,68517fd6,6c7ce728,6eaae313,70a9001d,70cea6d1,7565f154,76e79b1f,77382e10,7ab8ab15,7abca892,8026efb7,84f3d887,87483e8d,87777244,87d29806,8a03e7ba,905d4767,925417e6,931c4f65,9c878575,9f1ab3c3,9fbedb7b,a15da18a,a3a0d67d,a5c1397c,a79730e9,ae4ad760,b06a7cb3,ba4a8523,badc7eb7,bd60a76f,bdf8d45e,c22d0144,c474ff5b,c5c89b3c,cbf7ed2a,cd09a6e6,d075d3c2,d2ca10be,d34ade1a,d3a13ee4,d73d1475,da409e21,dc13308a,de56657d,e5289416,e75e4668,eb4ccf42,ecf8c1b9,edd78e0b,f5582cd2,f6694d22,f718777e,f816366f,f8f40beb,fc7c5901,fd150471,ff2a8e5b;moedas7:046c854f,04f58b84,06bb20c8,07866124,0a194394,0b3d315a,0f6677f2,1346324b,155e3c38,16755aac,169b9b0d,1cb78882,20659fb4,210bd1ad,22bbb9b1,250cea53,2daba936,2e6e1043,2f1f612e,317dc970,32cdf3cc,3685d2a8,39ce7b8c,39d6f8c0,3d46a765,40f0869f,4170afc8,41d81a11,46a10f50,49e9337b,4dfbc14b,4e701ef7,51db8386,54725d85,55ae8dd1,57815446,58752f60,5a45d854,5b40d86c,5bc160ad,5c5d0366,629e3a9a,6474dd23,69d3bf87,6e8cbebb,6ee3ceba,6fa6d0ca,753d2e67,7f772595,863d888a,8880bd7d,8925adf7,8c7717e9,8d2a29f3,910c65bd,95a88989,95b4b75d,97f87019,9f8284d2,a142cf7e,a2d8bb5e,a3c12441,a73f5c71,a852545f,a9995dba,aa5c5fca,adef1d03,ae4c910e,aff2bd67,b0b42af8,b701ad39,b758a218,b7a9f7be,baa5b87f,bb2a299b,c38225bf,ca087b16,ca3ffc84,cbc1f4bd,cbf7b355,cc3e2d68,cd0cae97,d04d0061,d31df300,d38066c7,ddd3f2eb,de76b341,e34a342b,e4834259,e4f208cd,e5b010b4,e774a99e,e8062ab1,e902200e,ee43606a,f00b49c2,f20e3118,f25f86be,f5dfb89b,f8940b1c;moedas8:02dfaa2b,06875b66,070a1f9e,0d1ef364,10bac8f5,134df743,1424f272,1590e50a,17d419fd,1bca7469,1c7d8673,1f91d29d,249dc033,24fbe609,2755428b,29aeb994,30962bfe,3193eaef,322c17de,335005f7,3631110d,3692b8f1,38a842db,39fbdebc,413cea66,477e219a,4983ab08,49f914ff,4b7057f5,4e2451f4,4ea7adfb,53839dd7,561b48a8,5930d805,595bd796,5b9189e8,5c4f5dfa,5f8012c2,612c0539,616d9011,6a9c90a2,6c4979ef,6d274f6b,6e6cc1a7,70af9c81,7445654d,74b16dbc,76cd4029,7ae0bfaa,7b3b094e,7d58b98f,8233b09a,828a1164,86268558,892970a1,89c5eded,8a31f65c,8ead9a59,919f019e,9a908dda,9be19439,9eb9d472,a5521fa2,a6ff08ef,a8289793,af1fe384,af66fcbc,b0b5e290,b0e578c8,b572a578,b632dba5,b7fdda00,b93edee2,bcff05b6,bd708a4b,c09fb2ac,c0d125f0,c8eebbd7,c921d80c,d1ae336e,d6e329b0,dc84c356,e2de2693,e3c5ba05,e501ea51,e7c88be0,e99934d4,eb1ade9f,eb6b7190,ec027211,ed582535,eeebee95,eeefec12,f315dcc7,f3c839a3,f45a3337,f9271c07,fb7b820d,fbaab5c4,fc05db86;moedas9:01fbbb7b,022e8ef2,07fe197c,09d410e9,09ee0b86,0c84e585,0d9b6f1d,0f93dc46,1087b760,1311b05d,1353606c,17c26d63,1c876523,1cdf7dd2,2073c036,2445e070,25af4d5f,26f656ba,2b4c1603,2c96928c,2d4fb667,3e50108a,4093457d,413835f7,43ce4426,44899fe9,453cb1f3,473a7485,47657416,4a69a797,4b3d4660,4da9f961,4dbb1189,500af819,573cf423,57950cd2,5b2775f9,5eb93901,6064dc5f,626ee7ca,6601a503,68c6b2f8,68ea5c2a,6944a5ce,6ba0596a,6fbc7fbe,72b8407f,765f3ea0,76e37d74,7ff240f3,821b0316,83d47cbd,840a3b55,84e35a24,8870a089,8ac9fd0b,92bb3538,940ae67e,96893b41,972bed27,9a077371,9a7ee6af,9c95ca59,9dc298b4,a018b2b1,a114a80e,a269e353,a7487b62,aa20b918,ac7c5a2e,acf86588,ad6dcf7f,adf2409b,b0a6931c,b1990c74,b733f1c0,baa3a065,bc7f0d4f,bd081384,becda8c8,bfc4187a,c3fe0850,c41b0ba5,c778fff2,cb58ba4b,d1e17c27,d4ca1082,d7a2d154,d89dd16c,d91e59ad,db61c1b5,e5be3136,e730b887,e9905170,ebe9b7bb,ed3aa86d,f1e1038c,f1e980c0,f5592f65,fcd81c12;nivel:001a391b,02fd11d2,03018f00,040210fe,040edcf1,04ebcbd7,050e5e19,082b8ed4,09bf8dfe,09cc59f1,0adb2376,0f7b63b5,10a0c5b8,12b211ff,13633b98,1370078b,165e42b8,1662bfe6,178cb96e,17998561,19ac1f76,1b815d44,1e670be0,1f74979d,1ffffe7b,205a4313,20694d9d,22d13225,242488e0,24ff85ef,25bd7b7b,2626ca9d,28115434,2c048e8d,2dced134,2ed5c237,2f612915,309e8ffe,30b47fd0,31c20b8d,32a339d5,32b6c18d,36f58b2c,37727ece,3860b6d5,38653403,3e5833b6,3e6bbb6e,42fa1b3e,4306e731,43ffc0e4,4429386e,45fd8573,46d3a968,4afa4012,4ced7745,4d0b8c59,526811cb,529c86ed,52a1041b,52d8397a,54790497,5760f1ca,577f06de,59723e11,597d661e,5a796784,5d70a077,5e6ca1dd,5ef808bb,607d94a9,6391ae40,63f0e8ba,64137afc,641d151e,6581f630,66023501,67095e74,6ae037c4,6ae4b4f2,6aeb67e8,6afc98cd,6cd36ef7,6cfcb42f,7021a530,737e3fb8,766a890e,77702eb4,7809835f,787b7bda,796365e7,79817afb,7a5dc367,7dc7005f,7f8f9bbd,817317ba,817fe3ad,837773a0,85049a3d,8509176b,87f614d7,8ad15f9a,8ad5dcc8,8b942bcf,8c1f92ad,8ce2abe1,8ce7290f,8f7c03b2,90076a90,90b9941e,90be114c,95c4e790,9658fc0a,967b8e4c,96cbd893,986a4851,9c0bfaa2,9e61c532,9edd2e4c,a06e944b,a0731179,a1c977a2,a2e8f2fa,a307080e,a30b853c,a41f4232,a60dfc37,a62c114b,a6308e79,aaee8a51,ab79f12f,abf88c1a,b085c198,b0a3d6ac,b0af3922,b2970ddf,b2bc083b,b2c08569,b66838f4,b7018d9f,b77e8141,b85b7027,b87e0269,bace4fd6,badb1bc9,bc6f1af3,be71021c,c064394f,c26f7de0,c40becda,c42e7f1c,c48070ac,c5f3c197,c5f83ec5,c61653d9,c621b64f,c873ab05,cd01c87d,cd0645ab,ce740df2,cef10194,ceff74d0,d08500be,d094fe82,d0997bb0,d28835b5,d2a64ac9,d2f2af29,d7663878,d76ab5a6,d817bb8c,d824877f,d9896891,db0404e2,de609f6a,e0719236,e3f62f68,e3faac96,e4291791,ea71fb6f,eb04364e,eb08b37c,ec762248,ec82ee3b,ecd8b5a5,ecdd32d3,ef9707d2,f38a422b,f415a909,f57a8a1b,f5a9a833,f6768b81,f968ac95,f96d29c3,fb9b97e4,fc26fec2,fd8bdfd4;resultado:00b9c538,05c5cb9b,07c2ae30,093ce22d,0d6280b9,1084d99d,1126a5b1,1185ff07,170f95aa,1958258d,19a8cb11,1d4e901e,1e6d9167,214682e2,26884746,2788c74c,2a200ea9,2e4ca398,2e894f0c,310bbca7,32e109e6,36025270,37adf2b6,37df0ec8,3965230a,39a1ce7e,3b76d8cb,3c318f99,404f8b7d,4054bc56,43f2712d,47f1d87b,487d1013,48c07419,49934c8e,4a4f361a,4c4ad675,4da5cd39,5217b893,525aea60,528c0697,593fda51,59e07364,5a16d97f,5b0e54b7,5b41b288,6238ece2,67682a5a,67ca826e,69d4f3ba,6c4c1b89,6ddc25d2,6e516a94,70ae12ba,71d6dca6,730482ea,751d0c1f,76a3c261,76b2f7ff,7782dc34,791995ec,7b112c9c,7d1f6984,7f2f2622,801adace,83357c40,8404f523,87c2fe0a,8a54fcbc,8a82d1c1,8eab2bc9,920a7486,920a9175,92cfdec4,95c3e3b7,95f74188,988004de,98d63183,9d75d3fd,a4187055,a88d9848,ac86dc28,acf39856,ade2d0e7,ae077eaa,aecc35b0,af637790,b1629cf3,b336797c,b3ae32b2,b3b2fb64,b7237d5b,bad069ce,bb15170b,bfc1e96f,c02470c8,c2ce9a81,c44cbe50,c53860c1,c651118d,c9543654,cb55024d,cead6bc5,d55db128,d625e1bf,d6f0cc4b,d7176163,d7f0d6b4,e3c71e89,e56a6f08,e934d963,e9895621,ea9da8ae,eb40c12b,ec77add7,ee688a64,efa6bd59,f07eeb87,f1d90c5b,f9d93616,fb74f05d,fbc7b8d0,fc000f4b,fe61dc33,feaf940a;teatro:00059975,02a335d8,02f96feb,02f96feb-bravo,06a0a755,06a0a755-assustado,0757b292,0757b292-feliz,08a33aa6,08a33aa6-bravo,0921f185,0921f185-surpreso,0c2e46a8,12644469,12644469-bravo,139a1e2f,139a1e2f-surpreso,13e8a4f2,13e8a4f2-assustado,151926ad,151926ad-feliz,166a6e71,16abee92,183a580a,1989f42f,1a04e392,1b84643c,1c586318,1f40971f,1f40971f-triste,2b4eda60,2b6533bf,2b6533bf-feliz,2c29e136,2c29e136-surpreso,2c995421,31f0af23,3a78844c,3a78844c-feliz,3b68b4ef,3b68b4ef-feliz,3cc8a464,3cd54a38,3cd54a38-assustado,3f4d5176,40917510,4657c99a,4657c99a-triste,4af38df7,4af38df7-triste,4b47e189,4ee48219,5191e67e,523ea736,52f9b3ab,52f9b3ab-feliz,54cf2018,55a4749a,57326975,57326975-feliz,59086bb3,59086bb3-bravo,594c1bd6,5af88f31,5af88f31-feliz,5c75211e,5f242dc8,5f242dc8-feliz,6608802a,6608802a-bravo,6e219453,6ff1f77f,6ff1f77f-bravo,712d1090,712d1090-assustado,740901e3,7abef9e9,7b379a06,7b379a06-feliz,7bbfc0a5,7bff050b,7f7a91e8,7fda7615,7fda7615-bravo,83471975,854e1180,87c9f5f9,894009bf,8b572122,8b572122-surpreso,8c103c0e,8f41d705,955f80b3,955f80b3-feliz,95dd5e78,95dd5e78-triste,9b908709,9c6c76df,9f479d63,9f479d63-assustado,a2ab3e20,a3075454,a805c040,a83f2132,a86557c3,a86557c3-feliz,a9654a66,a9654a66-feliz,aba49cee,abcaa4ef,abcaa4ef-feliz,b176f627,b176f627-feliz,b450e0c2,b4544ba2,b8f3f52b,b8f3f52b-surpreso,bb09654a,bb09654a-triste,bd9d0587,bff62e09,c1f3aba3,c1fc80a6,c1fc80a6-assustado,cada4402,cfb867b9,d46eef40,d728ef93,dc69f4bb,dc69f4bb-surpreso,dde8c22e,dde8c22e-feliz,e246e0c2,e37dd594,e37dd594-triste,e5945366,e91d89b7,e91d89b7-feliz,e929527d,e929527d-triste,e9980be5,e9980be5-feliz,eb3ea635,ee437171,ee939c93,eed95718,eed95718-triste,ef03a03c,f374adf3,f374adf3-bravo,f4555250,f5d85e06,fc902620,fc902620-surpreso;telas:005b81f7,00917115,00a27171,013afcfc,02540c31,0366894d,0a809b0b,0bd97a6c,0dba24ae,0f212b9c,109d1ea4,15bf16f2,181484b0,1834cf52,1bd61003,1bf6b882,1e10dbe9,1fd5cc50,203dfdb8,2613d34f,2ccacd73,2e22884b,328e7f61,33e5cae7,375c0e15,3b381adf,3ef2923b,40edfd07,4305ab7f,47db6c3b,49fc35e7,4c4b95f0,4c7e43aa,4d1d1d21,4d9c6c76,4f0b4c44,4f1547f5,500afe5a,5132cb4c,53c48634,577073d2,57eb3830,5a1dd412,5aba305c,5b2b5a5b,5e807e53,5fbca6b2,60c365bc,63338821,63fd7762,652054a3,688eaa10,6e0e7a38,6fa0e39f,70a17cdf,71e1d353,7441cda7,773d3753,78832485,79d0c03c,7b08e09b,7f3b498a,7fa452e1,82141dbe,851e8a66,85765fd4,87d569d0,88e2b37b,8a8602b7,8c7e8cf1,8de10b09,8df2db2f,92a70932,949120c4,9e964b02,a1e9828f,a1f1a3fe,a4f16096,a9fbd503,aa9113e1,ad318d55,b3e4479f,b404ef50,b44fa957,b5e9553b,bc33c893,bea9e25a,c057461f,c2373b55,c43925e9,c6991ee6,c83bf45c,c98957b3,cbb47bde,cd7ec5c0,cdf73fba,ce0e9298,cf719d34,cfdc1c54,d0322f63,d213b45b,d30b8173,d4cf01e4,d6c63793,d6f2f32d,d7bc0ac8,d86a1055,d93dc710,dc6618a0,ddac83e3,e1de3b76,e4778ce3,e829b038,e8cd37bc,e9161eda,e9668ad7,ec59c296,ecbc73d6,edd275c8,edec18d8,ee808185,f0b1fb6b,f4d7cb96,f7a3b9ae,fb6733f9,fc193242,fe1506d7,fe490246,feac76ea,fee9158a,ff30bdfa,ffc2cf85;tentativas:027421b8,028d56f6,0306056b,07946794,09fd952b,0c1f5d05,124a65cf,137ddd87,1486d6d5,14b50a3d,14eaf570,18153d56,1c24579c,1d526612,2154762c,24a38931,26324ba7,266be33e,27968af4,28e15204,2a8ca9d7,2ac1a030,2af231c1,2c14f701,2c1ec61b,2c31e4af,2c3a56d0,2c72ad4b,2ed47a33,2fdbf665,304c4878,368eaa7b,38dfdfb2,3cf1d5df,3f6a2e95,41185fd2,42f33871,4527a83d,458e0f1e,48d4c176,4b157882,5044ffab,57bbc2e3,5aff47d7,5f837f0a,5fd757c3,616af15e,6521ce2d,676553ed,679be0ac,6a905fc4,6b7c0213,6cc3e93f,6f55adc2,6fdccc95,703b2acc,71246018,72794f2f,72f2d23b,75b194a8,7693b2f8,7b881682,7cdf6564,7ef60d9d,810c019a,817f5951,85e1d369,8723f890,89231df3,8bd5799e,8e34f6e8,9151a8ea,97b90ea6,988d9bc7,98ed91ba,9939f325,9c5c23f7,a047aa9f,ab751a29,b1433cc9,b2d9a90e,b94c604a,bb879f89,bbf8ff28,bc16ce5c,c02f5820,c074c5fd,c1c446ea,c730c053,c7c6c3d1,c97b387c,d10670aa,d335715d,d70afb92,d76fa2da,d82103a4,d9003648,d915c936,d9865091,d9c1a86c,db4481ef,e9948be5,ee90908d,f0473ffb,f1bc65c0,f1bc84a9,f62e1267,fd5717ce,fda9d896,ff6472fe;visual:002c7c5e,003f6dff,0058cf83,01808880,01b6b0f5,02817d8a,02da56c2,02fa7457,03912cde,04014a9d,04345f13,048798ba,05d16ed4,0670b5ba,06a684da,06d9a42e,0852c662,08a52192,08b788cc,09f74258,0b886b3b,0c59e043,0da0381b,0dbf5330,0dcda765,0f219ddf,0fe90abe,11297d67,115fb836,1188bb2f,11be4483,1210d230,123f9055,12d2f4e4,1352ddf9,13959e68,1421f759,14889e41,15ee9b38,17f4a0ff,18aaad8b,18d285f3,1979e380,1a3838d6,1a6dfbae,1a9551f9,1a9e1a85,1b8448fe,1c8491de,1cb618ff,1d1865d7,1d22d65c,1dbcf129,1e2d5bf5,1e70c18d,1e84a789,1f501d49,1f54d832,20856126,20982059,22c91395,23945c82,23a40b2f,23dcc87a,23fde9f9,2428b84a,24485c75,247f8966,258491c2,2586affe,26f5f581,29455a7b,2a0757e5,2a0ad0c8,2a2d67b7,2a7c70f7,2a9dccb0,2accbb40,2b2188e1,2b3d0221,2b4044c4,2b879145,2d7faaa0,2d8ed854,2d9338da,301d4ca9,306e110a,31275960,31dec80e,32c51f1d,32f54bee,34952f14,357557e5,35a38126,35ad2e1f,3756a13f,3885c373,38ceed57,391adeb7,39300126,397048d6,3a8a7e88,3b0e3e41,3b764999,3b8b908f,3b8cda99,3bd41bd6,3ea9b649,40b055c1,40be6f19,4248e0db,424c765b,42c248e7,42d539c5,42eac5ed,4364549b,436ca081,44f76bf2,450591d4,45619e6b,46ec790d,4708a104,470f1cdf,4754a463,47fb6bed,48a5ea03,4a224568,4a6a01a5,4b00b804,4b55422e,4cc401bf,4cc62a67,4d244ec3,4dbdbe31,4e04b355,4e0c9b78,4e0cfb84,4e6f6176,4ee4fe09,4f1aa5b0,4f91b7be,4f98ed22,50d6e6da,50ff654f,516e5505,51d16baf,521242bf,53c6b755,541406e4,54475713,54b33ce0,54baf97e,5535b661,569d75a6,57f41af4,597c1765,5982c45b,59959060,59963cc9,59dcc194,5a76c222,5b118b39,5b398ec1,5b4c9bb8,5bb012b1,5bdaac6f,5bf48b66,5c3486f8,5c9c3416,5d283f17,5db4ad73,5ddb442f,5ec79806,5fe6c51d,606511be,618f9ff1,6245364b,62c14b4b,64df64e1,65d0f90c,666c48bd,66f0beb3,6724ae05,67e75262,68d62b36,697204be,69b87563,6b35d68f,6b3fc315,6c309ffb,6d3f46d2,6d4d91da,6d6980dd,6d7ecb54,6dbf8462,6f2b5b4b,6fb9940b,7164309e,729c8c1a,736e56ae,73ee5c3a,74f378e4,751586b1,76856e10,76d3a79c,77be1557,7860b2f5,79a9422e,79af5abf,7a1553d0,7abc1774,7b13af0c,7d3dc592,7d86e258,7dac269f,7ea3eee0,7ec159db,7f3679e9,7f5f7595,7fb71d75,80b24acd,81eaa927,82fa8232,830ad2fa,8354fd38,839d0dd5,83ba96ff,847239f7,849aa471,84e4ca16,8552810f,85f02b50,86de89ed,87689747,87731895,87e202c1,88ba1c68,8975adb7,8ae8c3fd,8bd8a9bf,8c122f74,8ca6ba64,8cc7b9e1,8d109d0e,8d28a6a5,8d355f23,8d89bdd0,8e3d3848,8f1ecece,91186ce0,91f599c4,91fbb523,924d8b12,941a4beb,943af37c,944a4215,946e6a72,946ea471,965d2477,96f10202,9712eddb,9736e600,973ea537,975787bd,98897475,99b8fa5c,99bbeb5a,9a453e3a,9aabb1dd,9ad08e1e,9b799a74,9b861c57,9c1aba31,9d387a9b,9d5d1575,9ddc379d,9e164e7d,9f7d8220,9fc603aa,a1b3ea11,a2311aa2,a2986a92,a370e7fd,a64484b2,a65da400,a6b25fee,a6c673d3,a7c0989d,a82aa47c,a99b3124,a9ce6022,aa108393,aad6c503,abe642e1,ac309904,ac75fc60,ae8de2c4,aef47e0f,af306afb,af8e67e3,afa14b5e,b09fb723,b1d3ebe5,b1f005f4,b2286008,b2ebd17f,b34f3eec,b3b98cc5,b519d743,b5472a07,b57530fc,b712ef43,b7be6b30,b8adae10,b8e055a9,b9cc1530,b9d4d055,ba60a837,bb5ff81f,bccdb466,bd45e121,be29de01,be300bca,be6d933e,bf8b41bc,c066dd16,c0ab0ef9,c0c4ee4c,c0de01a3,c1d7e31b,c2558e68,c2eba263,c3501449,c6301e3e,c7089897,c73061c9,c8254c1c,c88f5c3c,c89d2c00,c8e16aea,c942b219,ca335499,cba84f3b,cbbc2eca,cdb5b792,cdca8f63,cdd03b95,ceec7e6f,cfe368db,cff74702,d08fa5d6,d183cf02,d190059a,d1ca6c69,d1df48ec,d263f7b0,d2cf9459,d323f9c4,d35e7a2f,d3ed4168,d4cc40db,d5308f16,d67e8230,d8034446,d818d5f1,d8a8e978,d9445f66,d9545181,d9773c65,da4e50b7,da5ca664,dae41933,db71ed07,dbd1617c,dbd4bcff,dc3e0377,de101e25,de7c4b97,df0e12cc,df4cca64,e0d8946b,e164c0f7,e1e00518,e3385302,e43e46f4,e49a45f0,e4c5939f,e5081738,e5280379,e53b5a5c,e64fd590,e8c0ed48,e8d21a26,e94e5507,e96833b9,ea33c858,ea78fa00,eb50cb60,ebcb6274,ebfdff9a,ef1f2d09,ef378c73,efbeb2e2,efe2ec4d,f046bb5a,f0bf90ab,f12eeef5,f169eb71,f171f667,f21ab99e,f2b93491,f32b20ad,f48f3491,f5e18936,f75ac433,f82decaa,f87c4177,f93bcd7b,f97922eb,fa3a8283,fa3b106b,fc233f23,fd4047db,fd6156be,fe86aa10,ff186aa2,ff3767f7,ffb4d981';
 // VOZ_GRAVADA: fim
 const GRUPO_DA_VOZ = new Map();
 CODIGOS_VOZ.split(';').forEach(parte => {
@@ -834,13 +860,14 @@ function carregarPacoteVoz(grupo) {
   return p.pronto;
 }
 // já começa a carregar o pacote de uma tela ou de um jogo, para a primeira fala sair sem espera
-const GRUPOS_DA_TELA = { inicio: ['inicio', 'telas'], resultado: ['resultado', 'nivel'], visual: ['visual'], conquistas: ['conquistas'],
-  caderno: ['caderno'], revisao: ['caderno'] };
+const GRUPOS_DA_TELA = { inicio: ['inicio', 'telas'], resultado: ['resultado', 'nivel', 'conquistas'], visual: ['visual'], conquistas: ['conquistas'],
+  caderno: ['caderno'], revisao: ['caderno'], progresso: ['nivel'] };
 function prepararVoz(tela, dados) {
   if (!estado.voz) return;
   const grupos = ['telas', ...(GRUPOS_DA_TELA[tela] || [])];
   if (tela === 'jogo' && JOGOS[dados]) grupos.push(dados);
   if (tela === 'carregando' && dados && JOGOS[dados.dados]) grupos.push(dados.dados);
+  if (tela === 'carregando' && dados && dados.destino === 'revisao') grupos.push('caderno');
   if ((tela === 'visual' || tela === 'progresso') && estado.moedas < 1000) grupos.push(`moedas${Math.floor(estado.moedas / 100)}`);
   grupos.forEach(carregarPacoteVoz);
 }
@@ -951,7 +978,7 @@ function tocarFrase(vez) {
     el.onerror = () => { if (vez === narracao.vez) lerComVozDoAparelho(frase, vez, proxima); };
     el.src = 'data:audio/mpeg;base64,' + b64;
     el.volume = Math.min(1, fatorVolume('voz'));
-    el.play().catch(erro => {
+    el.play().then(() => { vozLiberada = true; }, erro => {
       if (vez !== narracao.vez) return;
       // antes do primeiro toque na tela o navegador não deixa tocar som: guarda para tocar depois
       if (erro && erro.name === 'NotAllowedError') { narracao.pendente = { fala, partida }; terminarFala(vez); }
@@ -966,11 +993,12 @@ function elementoVoz() {
   if (!narracao.elemento) { narracao.elemento = new Audio(); narracao.elemento.preload = 'auto'; }
   return narracao.elemento;
 }
+let vozLiberada = false;
 function liberarVoz() {
+  if (vozLiberada || falaAtual) return;
   const el = elementoVoz();
-  if (falaAtual || el.src) return;
   el.src = SILENCIO_MP3;
-  el.play().then(() => el.pause()).catch(() => {});
+  el.play().then(() => { vozLiberada = true; el.pause(); }).catch(() => {});
 }
 
 function lerComVozDoAparelho(frase, vez, depois) {
@@ -986,13 +1014,22 @@ function lerComVozDoAparelho(frase, vez, depois) {
   u.onend = u.onerror = fim;
   // alguns navegadores não avisam quando a fala acaba: segue depois de um tempo
   const seguro = setTimeout(fim, 1500 + frase.length * 90);
-  speechSynthesis.speak(u);
+  // um instante depois do cancel(): no Chrome, falar logo em seguida pode fazer a frase nova sumir
+  setTimeout(() => { if (vez === narracao.vez) speechSynthesis.speak(u); }, 60);
 }
 
 function terminarFala(vez) {
   if (vez !== narracao.vez) return;
   const proxima = narracao.fila.shift();
-  if (proxima) { narracao.vez++; return comecarFala(proxima); }
+  if (proxima) {
+    // a próxima fala da fila entra depois de uma pausa curta; nesse meio-tempo ela já conta como "falando"
+    narracao.vez++;
+    const minha = narracao.vez;
+    falaAtual = proxima;
+    clearTimeout(narracao.timer);
+    narracao.timer = setTimeout(() => { if (minha === narracao.vez) comecarFala(proxima); }, PAUSA_ENTRE_FALAS);
+    return;
+  }
   falaAtual = null;
   abafarMusica(false);
 }
@@ -1003,7 +1040,7 @@ function pararSom() {
   clearTimeout(narracao.timer);
   const el = narracao.elemento;
   if (el) { el.onended = el.onerror = null; el.pause(); el.removeAttribute('src'); el.load(); }
-  if ('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();   // sempre: em alguns sistemas a fala ainda não "começou" e escaparia
 }
 // para a narração na hora (ao trocar de tela, fechar uma janela...) e devolve a música
 function calar() {
@@ -1723,17 +1760,36 @@ function definirMusica(nome, forcar = false) {
   } catch (e) { /* navegador sem áudio */ }
 }
 
-// o primeiro toque na tela libera a música (e a narração que o navegador não deixou tocar antes dele)
-document.addEventListener('pointerdown', () => {
-  if (interagiu) return;
-  interagiu = true;
-  definirMusica(musicaDesejada, true);
+// resume() devolve uma promessa que pode falhar (ex.: iPhone com o som "interrompido" por uma ligação)
+const retomarAudio = () => { try { Promise.resolve(audio.resume()).catch(() => {}); } catch (e) { /* ok */ } };
+
+// O navegador só deixa tocar som depois de um gesto da criança. No toque, o gesto conta quando o
+// dedo sai da tela (pointerup/touchend), e não quando encosta; teclado e clique também contam.
+// O primeiro gesto liga a música e libera a narração (a fala que o navegador barrou é lida de novo).
+function liberarSom() {
+  if (!interagiu) { interagiu = true; definirMusica(musicaDesejada, true); }
+  if (audio && audio.state !== 'running' && !document.hidden) retomarAudio();
   liberarVoz();
   const pendente = narracao.pendente;
+  if (!pendente) return;
   narracao.pendente = null;
   // se o toque não abriu outra tela nem começou outra fala, lê a tela de agora
-  if (pendente) setTimeout(() => { if (pendente.partida === partida && !falaAtual) falar(pendente.fala.frases, pendente.fala.voz); }, 350);
-}, true);
+  setTimeout(() => { if (pendente.partida === partida && !falaAtual) falar(pendente.fala.frases, pendente.fala.voz); }, 350);
+}
+['pointerup', 'touchend', 'mousedown', 'keydown', 'click'].forEach(tipo => document.addEventListener(tipo, liberarSom, true));
+
+// App em segundo plano (outra aba, outro aplicativo, tela bloqueada): a música e a narração param
+// e voltam quando a criança retorna. Sem isso, o som continuaria tocando com o app escondido.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    calar();
+    if (elementoMusica) elementoMusica.pause();
+    if (audio && audio.state === 'running') { try { Promise.resolve(audio.suspend()).catch(() => {}); } catch (e) { /* ok */ } }
+  } else if (interagiu) {
+    if (elementoMusica) elementoMusica.play().catch(() => {});
+    if (audio && audio.state !== 'running') retomarAudio();
+  }
+});
 
 /* =========================================================
    SPRITES EM PIXEL ART (12 x 12, desenhados pela equipe)
@@ -1756,9 +1812,9 @@ const SPRITES = {
   'estrela': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAiklEQVR4XpVQQQ6AMAjrjOe9xRf4eF/gW/YBTBlMdMTEJktgQFsAcgigb8KS/IkcFdK0Mg1lA79AdpGG8d4qq9GlfgO8XtRnZNXcFGLMHlfrBbOSDtzNohJui9fB1oCz9i/GAEpPY68pUCWwDavBznTWsisr2YrGrvay4gtl1xo7cj8yPU72Ae27ALzodbvmV53DAAAAAElFTkSuQmCC',
   'led': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAApklEQVR4XmNkwAT/0YQYkfkoHAYGhv9vZVRQ1As/uQPiw9UxIcmCFQs9vg0XArGhBqDbCgb/waAOrBFMg/H//yDFuDXAFMM1oWlAdhIKEEq6w/BuHqp/0AHESf///5/JYADGMOchOwnFhneyqiiGYLMBw0mzGA3hmtY84cFwBix8sYYCFsAI0vDfzc2NIS8vDy4/adIkMBsmBuKD2D4+PmAbiDUdDADkelpWwnCXOgAAAABJRU5ErkJggg==',
   'som': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAf0lEQVR4XmNgwA7+MzCAMQZgwiL2f8uWLTjMYcDQgFcxCCDbQFAxTAPYvW5ubhjOeCujguIPEB+bH+BA+MkdRpgmEA3i49UAAjBNIBrdDwyTJk3C6ixkm0AAFuYgf4Dxli1bwGLY/AC2BgnAPb9r1y6QMLo8RjwwQhWSDHAmDQC+oT99Lzq1aQAAAABJRU5ErkJggg==',
-  // alto-falante sem o X (sons ligados): feito pela IA a partir do 'som' da equipe
+  // alto-falante sem o X (sons ligados), feito a partir do 'som' da equipe
   'som-ligado': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAYUlEQVR4nJWSyw3AMAhDnQzHgMzCieXohVQifNRaysk8Y6QAtcxf0q6GRaTJycA0bDcwJgNYAGw7aUQ0JneV2uQ/QFAAmPk7oKodZF7r7RfMc7wHJP++YZ1NhcKmyiy/xgMb6iL3Wl8aBAAAAABJRU5ErkJggg==',
-  // música e narração desligadas: o X vermelho igual ao do 'som' da equipe (feitos pela IA)
+  // música e narração desligadas: o mesmo X vermelho do 'som' da equipe
   'musica-desligada': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAXklEQVR4nI2QsQ0AIQwDj5+DklkyNDsxg78hDRjESZEgsuMosKNZls81IyKNT2iarkmbwbzPKyWjtvVvE+VEJ7Fd4yZ+TtBSdvKoTQXQvDsAvXeAcoq/XsmRk2R6lh+hhigrgL25cQAAAABJRU5ErkJggg==',
   'balao-desligado': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAeElEQVR4nGNgIBEwQun/eOQwBP///4+pnpGREasmFgYGBoZty67BBbyitPA6iQVdAFnzWxmV/8JP7jAi85nwmSb85A7jWxmV/8ia8WpA1gSziaAGmGKYTTDwf+vSq/+3Lr36nwESxHBnoGvGFg9Ywx8GmEhRTBYAABzgNCNZnTmvAAAAAElFTkSuQmCC',
   'ampulheta': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAd0lEQVR4XmNkgID/UJoQYGREUvF/69KrWDV4R2uDxMFqmdBVPDERhQshs2EA2Qaw00C2wBTKnHmNYjpWG0AApBAXQLcBbgsIILsdBjD8AAPY3I/NSXA/gJwFDTWUIKfIBpQQggF0W1BsQA5OEADx0f0CCyWikwYAQMYt2jqZl0EAAAAASUVORK5CYII='
@@ -1768,7 +1824,7 @@ const ESCALA = 3;   // cada pixel do desenho vira um quadrado de 3 x 3
 // 3 estrelas em pixel art: as ganhas acesas e as outras apagadas (cinza)
 const estrelasPx = (n, escala = 1) => [1, 2, 3].map(i => `<span class="estrela-px ${i <= n ? '' : 'apagada'}">${spr('estrela', escala, '')}</span>`).join('');
 
-// sombra do mascote em pixel art (64 x 8, feita pela IA), mostrada ×3 embaixo dele na tela inicial
+// sombra do mascote em pixel art (64 x 8), mostrada ×3 embaixo dele na tela inicial
 const SOMBRA_MASCOTE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAICAYAAABJYvnfAAAAYUlEQVR4nGNkoCJ4cWLef2qahwtIWCQxUssskgwi1oMc/GLkuYYA+PHxFVHqSAkgvAoJeZhWHiUVEAoYfAGCVQKfxweLp3EBfIGBLSCYaOqaIQBGswApFo24QpBUMBSrQQDbZisKyGsg+gAAAABJRU5ErkJggg==';
 
 /* =========================================================
@@ -3971,8 +4027,7 @@ const ITENS = [
    a equipe, amigos, família, professores e a turma de Ciência da Computação
    da PUCPR (2026). O título de cada coleção representa a pessoa sem dizer o
    nome (o nome só fica quando não há outra forma clara, como na Turma do Código).
-   São referências carinhosas, desenhadas do zero (nada copiado de personagens
-   de outras marcas), e com temas adequados para crianças.
+   Os desenhos são originais, feitos no código, e os temas são para crianças.
    Cada acessório é desenhado no quadro de 64 x 64 do mascote:
    corpo = elipse (32, 38) com raios 22 x 20 (topo da cabeça em y = 18);
    olhos em (25, 32) e (39, 32); boca por volta de y = 42; "lado" = o que ele segura.
@@ -4052,7 +4107,7 @@ const COLECOES = [
         d.pintar(AP([[54, 55], [59, 55], [56.5, 61]]), '#E8C08A');
         d.pintar(PONTOS([[56, 59], [56, 60]]), '#212529', false); } }
     ] },
-  { id: 'nicole', curto: 'Pudim', nome: 'Pudim, palco e cobertinha', texto: 'Doce como pudim, apaixonada por teatro, k-pop e pela cobertinha Nana.', fundo: '#FFF3BF',
+  { id: 'nicole', curto: 'Pudim', nome: 'Pudim, palco e cobertinha', texto: 'Doce como pudim, apaixonada por teatro, K-pop e pela cobertinha Nana.', fundo: '#FFF3BF',
     capa: ['nicole-pudim', 'nicole-oja', 'nicole-guias', 'nicole-nana'],
     cores: [{ id: 'nicole-pudim', nome: 'Pudim', hex: '#FBE3A1', preco: 150, nivel: 1 }],
     itens: [
@@ -4657,8 +4712,7 @@ function visualDaCapa(c) {
 
 /* ---------------------------------------------------------
    Mascote em pixel art (64 x 64), desenhado ponto a ponto no código.
-   Mantém as cores e os acessórios da loja. É provisório:
-   para usar um desenho feito à mão, basta trocar por sprites.
+   Cada visual (cor, acessórios e humor) vira uma imagem guardada em cache.
    --------------------------------------------------------- */
 const MASCOTE_TAM = 64;
 const cacheMascote = new Map();
@@ -4984,7 +5038,7 @@ const FASES_CONEXAO = [
 // formato usado pelo jogo: [['Substantivo', 'Escola'], ['Verbo', 'Falar'], ['Adjetivo', 'Bonito']]
 const conjuntoConexao = ([s, v, a]) => [['Substantivo', s], ['Verbo', v], ['Adjetivo', a]];
 const CONEXOES = FASES_CONEXAO[0].conjuntos.map(conjuntoConexao);
-const CORES_GRUPO = { Substantivo: '#4C6EF5', Verbo: '#F76707', Adjetivo: '#2F9E44' };
+const CORES_GRUPO = { Substantivo: '#4263EB', Verbo: '#C2410C', Adjetivo: '#2F7D3E' };   // escuras o bastante para ler no fundo branco
 const EXPLICACAO_GRUPOS = `
   <div class="explica-card" style="--c:${CORES_GRUPO.Substantivo}"><b>Substantivo</b><span>É o nome das coisas, pessoas, animais e lugares.</span><em>Exemplos: escola, cachorro, Maria</em></div>
   <div class="explica-card" style="--c:${CORES_GRUPO.Verbo}"><b>Verbo</b><span>É uma ação: o que alguém faz.</span><em>Exemplos: correr, falar, pular</em></div>
@@ -5054,7 +5108,7 @@ const FASES_MEMORIA = [
     gerar: (n, cfg) => {
       const porId = id => FIGURAS.find(f => f.id === id);
       const desenho = f => cartaDesenho(desenhoFigura(f), f.nome);
-      // Difícil: as figuras de lados retos formam par com o NÚMERO DE LADOS (é preciso contar)
+      // Difícil: as figuras de lados retos formam par com o número de lados (é preciso contar)
       if (cfg.lados) return [
         ...['triangulo', 'quadrado', 'pentagono', 'hexagono'].map(id => { const f = porId(id);
           return { id, a: desenho(f), b: { html: `<span class="lados">${textoPx(f.lados, { escala: 4, alt: '' })}<small>lados</small></span>`, fala: `${f.lados} lados` } }; }),
@@ -5117,7 +5171,7 @@ const desenhoFigura = f => grade(20, 20, [[(x, y) => f.forma(x * 5, y * 5), f.co
 
 // fases do Caça-palavras: temas de Ciências da BNCC do 2º e 3º ano (plantas, animais,
 // corpo, céu, água e tempo, materiais, ambiente, luz e som). Cada palavra tem no máximo
-// 8 letras (cabe na grade 8 x 8) e uma PISTA, usada no Difícil: a criança descobre a palavra
+// 8 letras (cabe na grade 8 x 8) e uma pista, usada no Difícil: a criança descobre a palavra
 // pelo que ela é. As pistas usam palavras simples e nunca contêm a resposta.
 const FASES_CACA = [
   { id: 'plantas', nome: 'Plantas', palavras: {
@@ -5182,9 +5236,8 @@ const FASES_CACA = [
     'BARULHO': 'Som muito alto que pode fazer mal aos ouvidos.', 'MÚSICA': 'Sons organizados que a gente canta e toca.',
     'SILÊNCIO': 'Quando não tem nenhum som.' } }
 ];
-// todas as pistas e palavras juntas (o Caderno e os testes usam)
+// palavra → pista, de todas as fases juntas
 const PISTAS_CIENCIAS = Object.assign({}, ...FASES_CACA.map(f => f.palavras));
-const PALAVRAS_CIENCIAS = Object.keys(PISTAS_CIENCIAS);
 
 
 /* =========================================================
@@ -5458,7 +5511,7 @@ function regraVolume(a, c, alvo) {
 
 // ---------- Linha do tempo (história): cada linha vai do mais antigo ao mais novo ----------
 // cada tema tem 4 objetos, do mais antigo ao mais novo, e um fato curto e verdadeiro.
-// A ordem foi conferida para não haver dúvida (ex.: o relógio de pêndulo veio antes do de pulso).
+// A ordem não pode dar margem a dúvida (o relógio de pêndulo, por exemplo, veio antes do de pulso).
 const FASES_HISTORIA = [
   { id: 'casa', nome: 'Museu da casa' },
   { id: 'mundo', nome: 'Museu das invenções' }
@@ -5512,7 +5565,6 @@ const FASES_MAPA = [
       { id: 'mapa-padaria', nome: 'a padaria', fato: 'Na padaria, o pão sai quentinho do forno.' }],
     obstaculos: [['mapa-predio', 'Tem um prédio aí!'], ['mapa-carro', 'Tem um carro estacionado aí!'], ['mapa-arvore', 'Tem uma árvore aí!']] }
 ];
-const LUGARES_MAPA = FASES_MAPA[0].lugares;
 const DIRECOES_MAPA = {   // [linha, coluna]; nome para o leitor de tela e nome do ponto cardeal
   cima: { d: [-1, 0], nome: 'Para cima', cardeal: 'Norte', letra: 'N' },
   baixo: { d: [1, 0], nome: 'Para baixo', cardeal: 'Sul', letra: 'S' },
@@ -5740,8 +5792,8 @@ const EMOCOES = {
   assustado: { nome: 'Com medo', voz: { tom: 1.4, velocidade: 1.2 } },
   surpreso: { nome: 'Surpreso', voz: { tom: 1.5, velocidade: 1 } }
 };
-// cenas de fábulas, contos de fadas e do folclore brasileiro (domínio público; Monteiro Lobato
-// está em domínio público no Brasil desde 2019), contadas com palavras simples. Cada cena diz
+// cenas de fábulas, contos de fadas e do folclore brasileiro (todas em domínio público; Monteiro
+// Lobato entrou em 2019), contadas com palavras simples. Cada cena diz
 // de quem é a emoção (pergunta) e o texto traz uma pista: bateu o pé, tremeu, arregalou os olhos.
 const FASES_TEATRO = [
   { id: 'fabulas', nome: 'Fábulas' },
@@ -5783,7 +5835,7 @@ const CENAS_TEATRO = [
   { livro: 'folclore', historia: 'Reinações de Narizinho', texto: 'A Emília, a boneca de pano, tomou uma pílula e começou a falar!', pergunta: 'Como a Narizinho se sentiu?', emocao: 'surpreso' },
   { livro: 'folclore', historia: 'Reinações de Narizinho', texto: 'Narizinho teve que se despedir do Reino das Águas Claras e foi embora chorando.', pergunta: 'Como a Narizinho se sentiu?', emocao: 'triste' }
 ];
-// Difícil: cenas com DOIS personagens que sentem coisas diferentes (ver a cena pelos dois lados)
+// Difícil: cenas com dois personagens que sentem coisas diferentes (ver a cena pelos dois lados)
 const CENAS_DUPLAS = [
   { livro: 'fabulas', historia: 'A Lebre e a Tartaruga', texto: 'A tartaruga passou pela lebre, que dormia, e ganhou a corrida!',
     papeis: [['Como a tartaruga se sentiu?', 'feliz'], ['E a lebre, quando acordou?', 'surpreso']] },
@@ -5824,7 +5876,7 @@ const CORTINA = grade(12, 60, [[retangulo(1, 0, 11, 59), (x, y) => x % 4 === 0 ?
    com as funções comuns: tentativa, mensagens, fim etc.
    ========================================================= */
 // fases da Balança. Cada rodada: [pesos conhecidos, menor, maior, tipo].
-// Nas fases de pesos iguais, menor e maior são o valor de CADA peso que falta.
+// Nas fases de pesos iguais, menor e maior são o valor de cada peso que falta.
 const FASES_BALANCA = [
   { id: 'falta', nome: 'Peso que falta' },   // usa as rodadas da dificuldade
   { id: 'dobro', nome: 'Dois pesos iguais', rodadas: {
@@ -5845,7 +5897,7 @@ const JOGOS = {
     dificuldades: {
       facil: { tamanho: 8, palavras: 3, direcoes: [[0, 1], [1, 0]] },
       medio: { tamanho: 8, palavras: 5, direcoes: [[0, 1], [1, 0], [1, 1], [-1, 1]] },
-      // Difícil: em vez das palavras, a criança lê PISTAS e precisa lembrar o conceito antes de procurar
+      // Difícil: em vez das palavras, a criança lê pistas e precisa lembrar o conceito antes de procurar
       dificil: { tamanho: 10, palavras: 6, direcoes: [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]], pistas: true }
     },
     iniciar(area, ctl) {
@@ -5892,8 +5944,11 @@ const JOGOS = {
         if (!cam) { ctl.msg('Escolha letras em linha reta.', 'erro'); return; }
         const texto = cam.map(p => g[p.r][p.c]).join('');
         const invertido = [...texto].reverse().join('');
+        const ehPalavra = w => semAcento(w) === texto || semAcento(w) === invertido;
+        // marcar de novo uma palavra já achada não conta tentativa
+        if (palavras.some(w => achadas.has(w) && ehPalavra(w))) { ctl.msg('Essa você já achou!'); return; }
         ctl.tentativa();
-        const achou = palavras.find(w => !achadas.has(w) && (semAcento(w) === texto || semAcento(w) === invertido));
+        const achou = palavras.find(w => !achadas.has(w) && ehPalavra(w));
         if (achou) {
           achadas.add(achou);
           const cor = PALETA[achadas.size - 1];
@@ -5908,7 +5963,7 @@ const JOGOS = {
         }
       };
 
-      // arrastar o dedo OU tocar na primeira e na última letra
+      // dois jeitos de marcar: arrastar o dedo ou tocar na primeira e na última letra
       grade.addEventListener('pointerdown', e => {
         const p = letraNoPonto(e);
         if (!p) return;
@@ -5946,6 +6001,31 @@ const JOGOS = {
       });
       grade.addEventListener('pointercancel', () => { arrastando = false; limparSelecao(); });
 
+      // pelo teclado: as setas andam pela grade (só uma casa entra no Tab) e Enter ou Espaço
+      // marca a primeira letra e depois a última, como o toque
+      let foco = { r: 0, c: 0 };
+      $$('.letra', grade).forEach((x, k) => {
+        x.setAttribute('role', 'button');
+        x.setAttribute('aria-label', `${g[Math.floor(k / N)][k % N]}, linha ${Math.floor(k / N) + 1}, coluna ${k % N + 1}`);
+        x.tabIndex = k ? -1 : 0;
+      });
+      grade.addEventListener('keydown', e => {
+        const passo = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+        if (passo) {
+          e.preventDefault();
+          cel(foco.r, foco.c).tabIndex = -1;
+          foco = { r: (foco.r + passo[0] + N) % N, c: (foco.c + passo[1] + N) % N };
+          cel(foco.r, foco.c).tabIndex = 0;
+          cel(foco.r, foco.c).focus();
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!pendente) { pendente = foco; marcar(foco); }
+          else if (igual(pendente, foco)) { pendente = null; limparSelecao(); }
+          else { const a = pendente; pendente = null; conferir(a, foco); }
+        }
+      });
+      grade.addEventListener('focusin', e => { const x = e.target.closest('.letra'); if (x) foco = { r: +x.dataset.r, c: +x.dataset.c }; });
+
       $('#dica', area).onclick = () => {
         const restantes = palavras.filter(w => !achadas.has(w));
         if (!restantes.length) return;
@@ -5965,7 +6045,7 @@ const JOGOS = {
   },
 
   /* ---------- CONEXÃO DE PALAVRAS (português) ----------
-     Difícil: cada grupo tem DUAS palavras (6 por rodada). A criança precisa separar
+     Difícil: cada grupo tem duas palavras (6 por rodada). A criança precisa separar
      palavras parecidas da mesma classe, e não só achar a única que sobra. */
   conexao: {
     nome: 'Conexão de palavras', artigo: 'a', dica: 'Toque no grupo e depois na palavra que combina.', materia: 'Português', icone: 'icone-conexao', fundo: '#F3F0FF', fases: FASES_CONEXAO,
@@ -6014,7 +6094,7 @@ const JOGOS = {
         area.innerHTML = `
           <div class="conexao ${porGrupo > 1 ? 'dois' : ''}" id="cx">${html}<svg id="linhas"></svg></div>
           <button class="link-btn btn-com-icone" id="rever">${arte('icone-livro', 2)} O que é cada grupo?</button>`;
-        // a janela lê a explicação dos grupos (uma fala só: antes ela começava e era cortada pela leitura da janela)
+        // "O que é cada grupo?": a própria janela lê a explicação, numa fala só
         $('#rever', area).onclick = () => {
           confirmar({ titulo: 'Os grupos de palavras', html: `<div class="explica">${EXPLICACAO_GRUPOS}</div>`, sim: 'Voltar ao jogo', fala: FALA_GRUPOS });
         };
@@ -6030,7 +6110,7 @@ const JOGOS = {
 
         $$('[data-r]', area).forEach(b => b.onclick = () => {
           if (b.classList.contains('ok')) return;
-          if (!selecionada) { ctl.msg('Primeiro toque em um grupo da esquerda.'); return; }
+          if (!selecionada) { ctl.msg('Primeiro, toque em um grupo da esquerda.'); return; }
           ctl.tentativa();
           const grupo = selecionada.dataset.l;
           const certo = pares.some(p => p[0] === grupo && p[1] === b.dataset.r);
@@ -6073,7 +6153,7 @@ const JOGOS = {
     dificuldades: {
       facil: { pares: 4, colunas: 4, tempo: 8 },
       medio: { pares: 6, colunas: 3, tempo: 6 },
-      // Difícil: o par das figuras de lados retos é o NÚMERO DE LADOS (é preciso contar);
+      // Difícil: o par das figuras de lados retos é o número de lados (é preciso contar);
       // as redondas e a estrela continuam com o nome. Só um quadrilátero, para não haver dúvida.
       dificil: { pares: 7, colunas: 4, tempo: 6, lados: true }
     },
@@ -6349,7 +6429,7 @@ const JOGOS = {
         $('#conferir', area).onclick = conferir;
         // a narração diz um produto por frase ("Leite. E pipoca."): cada frase tem o seu áudio gravado
         const nomes = rd.itens.map(p => p.nome.toLowerCase());
-        if (rd.tipo === 'pagar') ctl.instrucao(`Arraste até a mesa o valor da compra: ${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}.`, r === 0,
+        if (rd.tipo === 'pagar') ctl.instrucao(`Arraste até a mesa o valor da compra: ${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}.`, r === 0,
           ['Arraste até a mesa o valor da compra.', ...rd.itens.map((p, k) => k === rd.itens.length - 1 ? `E ${nomes[k]}.` : `${p.nome}.`)]);
         else ctl.instrucao('Arraste até a mesa o troco do cliente.', r === 0);
       };
@@ -6364,7 +6444,7 @@ const JOGOS = {
     dificuldades: {
       facil: { rodadas: [[1, 3, 9], [1, 3, 9], [1, 3, 9], [1, 3, 9], [1, 3, 9]] },
       medio: { rodadas: [[1, 5, 12], [1, 5, 12], [1, 5, 12], [2, 10, 18], [2, 10, 18]] },
-      // "dobro" (Difícil): faltam DOIS pesos iguais (? + ?): a criança pensa em dobro e metade
+      // "dobro" (Difícil): faltam dois pesos iguais (? + ?): a criança pensa em dobro e metade
       dificil: { rodadas: [[2, 12, 20], [3, 15, 24], [0, 0, 0, 'dobro'], [1, 0, 0, 'dobro'], [2, 0, 0, 'dobro']] }
     },
     iniciar(area, ctl) {
@@ -6469,7 +6549,7 @@ const JOGOS = {
     }
   },
   /* ---------- MUNDO DIGITAL (tecnologia) ----------
-     Ensina a usar celular, tablet e computador: ligar, bloquear, DESLIGAR de verdade,
+     Ensina a usar celular, tablet e computador: ligar, bloquear, desligar de verdade,
      som, carregar a bateria e abrir uma pasta. Nasceu de um relato da professora:
      os alunos achavam que apertar o botão (que só bloqueia a tela) desligava o aparelho.
      Cada ação nos botões conta 1 tentativa; cada erro mostra o que aquele botão faz. */
@@ -6493,13 +6573,17 @@ const JOGOS = {
         volume = tf.volumeInicial ?? 2;
         passo = 0;
         acabou = false;
-        const pos = ([x0, y0, x1, y1]) => `left:${x0 / ap.w * 100}%;top:${y0 / ap.h * 100}%;width:${(x1 - x0) / ap.w * 100}%;height:${(y1 - y0) / ap.h * 100}%`;
+        // de que lado do aparelho fica o botão (a área de toque cresce para esse lado, ver .botao-ap::after)
+      const ladoDoBotao = ([x0, y0, x1, y1], ap) => x1 - x0 < y1 - y0
+        ? (x0 + x1 < ap.w ? 'lado-esq' : 'lado-dir')
+        : (y0 + y1 < ap.h ? 'lado-cima' : 'lado-baixo');
+      const pos = ([x0, y0, x1, y1]) => `left:${x0 / ap.w * 100}%;top:${y0 / ap.h * 100}%;width:${(x1 - x0) / ap.w * 100}%;height:${(y1 - y0) / ap.h * 100}%`;
         area.innerHTML = `
           <div class="tarefa-digital">${ARTE[tf.icone] ? arte(tf.icone, 3, '') : spr(tf.icone, 3, '')}<b>${tf.titulo}</b></div>
           <div class="aparelho" style="width:${ap.w * ap.escala}px">
             ${arte(ap.desenho(), ap.escala, ap.nome)}
             <div class="tela-ap" id="tela-ap" style="${pos(ap.tela)}"></div>
-            ${Object.entries(ap.botoes).map(([b, ret]) => `<button class="botao-ap" data-b="${b}" style="${pos(ret)}" aria-label="${NOMES_BOTOES[b]}"></button>`).join('')}
+            ${Object.entries(ap.botoes).map(([b, ret]) => `<button class="botao-ap ${ladoDoBotao(ret, ap)}" data-b="${b}" style="${pos(ret)}" aria-label="${NOMES_BOTOES[b]}"></button>`).join('')}
             ${ap.entrada ? `<div class="entrada-ap" id="entrada" style="${pos(ap.entrada)}"></div>` : ''}
           </div>
           ${tf.cabo ? `<div class="cabo-area"><button class="cabo" id="cabo" aria-label="Cabo do carregador">${arte('plugue', 4, '')}</button></div>` : ''}
@@ -6554,12 +6638,11 @@ const JOGOS = {
           const nome = b.dataset.b;
           if (nome !== 'energia') { b.onclick = () => acao(nome); return; }
           const barra = $('#barra-segurar', area);
-          b.addEventListener('pointerdown', e => {
-            e.preventDefault();
-            if (acabou) return;
+          const apertar = () => {
+            if (acabou || segurar !== null) return;
             barra.classList.add('enchendo');
             segurar = ctl.depois(SEGURAR_MS, () => { segurar = null; barra.classList.remove('enchendo'); acao('segurar'); });
-          });
+          };
           const soltar = () => {
             barra.classList.remove('enchendo');
             if (segurar === null) return;          // já virou "segurar"
@@ -6567,13 +6650,21 @@ const JOGOS = {
             segurar = null;
             acao('apertar');
           };
+          b.addEventListener('pointerdown', e => { e.preventDefault(); apertar(); });
           b.addEventListener('pointerup', soltar);
           b.addEventListener('pointerleave', () => { if (segurar !== null) { clearTimeout(segurar); segurar = null; barra.classList.remove('enchendo'); } });
           b.addEventListener('contextmenu', e => e.preventDefault());
+          // pelo teclado: Enter ou Espaço apertado é o dedo no botão (soltar rápido = apertar; segurar = segurar)
+          b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); apertar(); } });
+          b.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); soltar(); } });
         });
         // cabo do carregador: arrastar até a entrada
         const cabo = $('#cabo', area);
-        if (cabo) cabo.addEventListener('pointerdown', e => arrastarCabo(e, cabo));
+        if (cabo) {
+          cabo.addEventListener('pointerdown', e => arrastarCabo(e, cabo));
+          // teclado e leitor de tela ("click" sem toque, detail 0): liga o cabo direto na entrada
+          cabo.addEventListener('click', e => { if (e.detail === 0 && !acabou) acao('plugar'); });
+        }
         $('#dica', area).onclick = mostrarDica;
       };
 
@@ -6590,8 +6681,10 @@ const JOGOS = {
         const soltar = ev => {
           document.removeEventListener('pointermove', mover);
           document.removeEventListener('pointerup', soltar);
+          document.removeEventListener('pointercancel', soltar);
           copia.remove();
           cabo.style.visibility = '';
+          if (ev.type === 'pointercancel') return;   // o sistema interrompeu o arraste (ex.: uma notificação)
           if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 8) { ctl.msg('Segure e arraste o cabo.'); return; }
           // a ponta do cabo (o topo) precisa chegar perto da entrada
           const ponta = { x: ev.clientX - dx + r0.width / 2, y: ev.clientY - dy };
@@ -6601,6 +6694,7 @@ const JOGOS = {
         };
         document.addEventListener('pointermove', mover);
         document.addEventListener('pointerup', soltar);
+        document.addEventListener('pointercancel', soltar);
       };
 
       const acertou = texto => {
@@ -6651,7 +6745,7 @@ const JOGOS = {
      surgiram, do mais antigo ao mais novo. Ao completar, ouve um fato curto. */
   historia: {
     nome: 'Linha do tempo', artigo: 'a', dica: 'Comece pelo mais antigo.', materia: 'História', icone: 'icone-historia', fundo: '#FFF4E6', fases: FASES_HISTORIA,
-    // Difícil: a 2ª e a 4ª linha são AO CONTRÁRIO (do mais novo para o mais antigo): pensar o tempo nos dois sentidos
+    // Difícil: a 2ª e a 4ª linha são ao contrário (do mais novo para o mais antigo): pensar o tempo nos dois sentidos
     dificuldades: { facil: { linhas: 3, itens: 2 }, medio: { linhas: 3, itens: 3 }, dificil: { linhas: 4, itens: 4, inverter: true } },
     iniciar(area, ctl) {
       const { linhas: quantas, itens: n } = ctl.config;
@@ -6705,7 +6799,7 @@ const JOGOS = {
   /* ---------- CAMINHO NO MAPA (geografia) ----------
      Localização e direções: levar o mascote até um lugar do bairro, desviando de
      lagos e árvores. No Difícil, os botões viram pontos cardeais (N, S, L, O) e há
-     uma PARADA antes do destino: é preciso planejar o caminho em duas partes. */
+     uma parada antes do destino: é preciso planejar o caminho em duas partes. */
   geografia: {
     nome: 'Caminho no mapa', artigo: 'o', dica: 'Olhe o caminho todo antes de andar.', materia: 'Geografia', icone: 'icone-geografia', fundo: '#EBFBEE', fases: FASES_MAPA,
     dificuldades: {
@@ -6795,7 +6889,7 @@ const JOGOS = {
     dificuldades: {
       facil: { sinos: 3, sequencias: [2, 3, 3] },
       medio: { sinos: 4, sequencias: [3, 4, 4] },
-      // Difícil: as duas últimas melodias são para tocar AO CONTRÁRIO (do fim para o começo): memória de trabalho
+      // Difícil: as duas últimas melodias são para tocar ao contrário (do fim para o começo): memória de trabalho
       dificil: { sinos: 4, sequencias: [4, 5, 3, 4], contrario: [false, false, true, true] }
     },
     iniciar(area, ctl) {
@@ -6837,9 +6931,15 @@ const JOGOS = {
           // teclado (Enter/Espaço) e leitor de tela: "click" sem toque (detail 0)
           b.addEventListener('click', e => { if (e.detail === 0) tocarSinoDaCrianca(+b.dataset.sino, b); });
         });
-        $('#ouvir-de-novo', area).onclick = () => { if (ouvindo || acabou) return; ctl.tentativa(); tocarSequencia(); };
+        $('#ouvir-de-novo', area).onclick = () => { if (ouvindo || acabou) return; ctl.tentativa(); calar(); tocarSequencia(); };
         ctl.instrucao(aoContrario() ? 'Agora toque ao contrário: do fim para o começo!' : fase.dica, r === 0 || aoContrario());
-        tocarSequencia();
+        esperarATocar();
+      };
+      // com a narração ligada, o maestro espera a voz terminar: as notas precisam ser ouvidas sem nada por cima
+      const esperarATocar = () => {
+        ouvindo = true;
+        $('#vez', area).textContent = 'Ouça o maestro...';
+        depoisDaFala(tocarSequencia, 8000);
       };
       const tocarSinoDaCrianca = (k, b) => {
         if (ouvindo || acabou) return;
@@ -6849,8 +6949,8 @@ const JOGOS = {
         if (k !== (aoContrario() ? seq[seq.length - 1 - feitos] : seq[feitos])) {
           ctl.erro('Essa nota era outra. Ouça de novo!', b);
           $$('.contas-maestro i', area).forEach(i => i.classList.remove('on'));
-          ctl.depois(900, tocarSequencia);
           ouvindo = true;
+          ctl.depois(900, esperarATocar);
           return;
         }
         $$('.contas-maestro i', area)[feitos].classList.add('on');
@@ -6868,7 +6968,7 @@ const JOGOS = {
 
   /* ---------- ATELIÊ DE CORES (artes visuais) ----------
      Cores primárias e secundárias: misturar tintas para conseguir a cor de cada parte
-     do quadro. No Difícil, algumas cores pedem TRÊS tintas (verde-claro, lilás). */
+     do quadro. No Difícil, algumas cores pedem três tintas (verde-claro, lilás). */
   atelie: {
     nome: 'Ateliê de cores', artigo: 'o', dica: 'Duas tintas juntas fazem uma cor nova.', materia: 'Arte', icone: 'icone-atelie', fundo: '#FFF0F6', fases: QUADROS,
     dificuldades: {
@@ -6942,7 +7042,7 @@ const JOGOS = {
   /* ---------- TEATRO DE HISTÓRIAS (literatura e teatro) ----------
      Cenas de contos e fábulas clássicos. A criança escolhe a emoção do personagem
      e o mascote, no palco, interpreta: muda o rosto e fala a fala com aquela voz.
-     No Difícil, cada cena tem DOIS personagens que sentem coisas diferentes. */
+     No Difícil, cada cena tem dois personagens que sentem coisas diferentes. */
   teatro: {
     nome: 'Teatro de histórias', artigo: 'o', dica: 'Leia a cena e pense no que o personagem sentiu.', materia: 'Teatro', icone: 'icone-teatro', fundo: '#FFE3E3', fases: FASES_TEATRO,
     dificuldades: {
@@ -6995,7 +7095,7 @@ const JOGOS = {
         ator.innerHTML = mascoteHTML(emocao, undefined, 2);
         ator.classList.remove('pulo'); void ator.offsetWidth; ator.classList.add('pulo');
         // primeiro o "Isso! Feliz!"; depois (na fila, sem cortar) o mascote interpreta a cena com a voz da emoção.
-        // O segundo personagem do Difícil só ganha o "Isso!": repetir o nome da emoção ficaria estranho.
+        // No Difícil a cena só é interpretada no primeiro personagem: no segundo, a mesma fala de novo ficaria repetitiva.
         ctl.acerto(`Isso! ${EMOCOES[emocao].nome}!`);
         if (papel === 0) falar(cena.texto, { emocao, fila: true });
         papel++;
@@ -7178,7 +7278,7 @@ function prepararIndicativos() {
 // o que a narração lê ao abrir cada tela (as telas de jogo, vitória e revisão já falam sozinhas)
 // "Você tem 37 moedas.": cada número até 999 tem o seu áudio; acima disso a narração diz "mais de mil"
 const falaMoedas = n => n >= 1000 ? 'Você tem mais de mil moedas.' : `Você tem ${n} ${n === 1 ? 'moeda' : 'moedas'}.`;
-// tira o ponto final ou a exclamação de um nome antes de pôr outra pontuação ("Coragem!" + "." virava "Coragem!.")
+// tira o ponto final ou a exclamação de um nome antes de pôr outra pontuação (evita "Coragem!.")
 const semPontoFinal = nome => String(nome).replace(/[.!?]+$/, '');
 const comPonto = nome => /[.!?]$/.test(nome) ? nome : nome + '.';
 const FALA_DA_TELA = {
@@ -7212,8 +7312,13 @@ function aviso(texto, fala) {
   $$('.toast').forEach(t => t.remove());   // um aviso por vez
   const el = document.createElement('div');
   el.className = 'toast';
+  el.setAttribute('aria-hidden', 'true');   // quem anuncia é o #anuncio (o toast some antes do leitor terminar)
   el.textContent = texto;
   $('#app').appendChild(el);
+  // esvazia e escreve de novo: o mesmo aviso duas vezes seguidas também é anunciado
+  const anuncio = $('#anuncio');
+  anuncio.textContent = '';
+  setTimeout(() => { anuncio.textContent = texto; }, 60);
   falar(fala || texto, { fila: true });
   setTimeout(() => el.remove(), 2300);
 }
@@ -7227,7 +7332,7 @@ function confirmar({ titulo, texto = '', html = '', sim = 'Sim', nao = null, aoS
   const fundo = document.createElement('div');
   fundo.className = 'modal-fundo';
   fundo.innerHTML = `
-    <div class="modal" role="alertdialog" aria-label="${titulo}">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-label="${titulo}">
       <h2>${titulo}</h2>
       ${texto ? `<p class="modal-texto">${texto}</p>` : ''}
       ${html}
@@ -7306,12 +7411,11 @@ function telaOnboarding(main) {
 
 /* 4ª tela: vídeo sobre como usar o aparelho e o aplicativo */
 // duas versões do vídeo de apresentação: sem Libras (em pé, 9:16) e com janela de Libras (deitado, 16:9).
-// Ao abrir a tela, o app pergunta se o aluno precisa de Libras. src '' mostra "Vídeo em produção".
+// Ao abrir a tela, o app pergunta se o aluno precisa de Libras.
 const VIDEOS_AJUDA = {
   semLibras: { src: 'midia/apresentacao.mp4', capa: 'midia/apresentacao.jpg', vertical: true },
   libras: { src: 'midia/apresentacao-libras.mp4', capa: 'midia/apresentacao-libras.jpg', vertical: false }
 };
-const LOCAL_VIDEO = 'Configurações, no canto da tela inicial';   // provisório: lugar ainda não decidido
 
 function telaAjuda(main, d = {}) {
   const primeira = !!d.primeira;   // true = veio da apresentação; false = aberto pelas configurações
@@ -7338,27 +7442,23 @@ function telaAjuda(main, d = {}) {
     const v = VIDEOS_AJUDA[comLibras ? 'libras' : 'semLibras'];
     const caixa = $('#video-caixa'), troca = $('#troca-video');
     if (!caixa) return;
-    caixa.classList.toggle('vertical', !!(v.src && v.vertical));
-    caixa.innerHTML = v.src
-      ? `<video id="video" src="${v.src}" poster="${v.capa}" controls playsinline preload="metadata"></video>`
-      : `<button class="video-falso" id="video-falso"><span class="play">${arte('play', 3, '')}</span>Vídeo em produção</button>`;
+    caixa.classList.toggle('vertical', v.vertical);
+    caixa.innerHTML = `<video id="video" src="${v.src}" poster="${v.capa}" controls playsinline preload="metadata"></video>`;
     troca.hidden = false;
     troca.textContent = comLibras ? 'Ver o vídeo sem Libras' : 'Ver o vídeo com Libras';
     troca.onclick = () => { tocar('clique'); mostrarVideo(!comLibras, true); };
     const video = $('#video');
-    if (video) {
-      // o vídeo tem a sua própria narração: ao tocar, a narração do app e a música param (nunca duas vozes juntas)
-      video.onplay = () => { calar(); definirMusica(null); };
-      video.onpause = () => definirMusica('inicio');
-      // sem o arquivo do vídeo (ex.: só o index.html baixado, sem internet): mostra um aviso no lugar
-      video.onerror = () => {
-        caixa.classList.remove('vertical');
-        caixa.innerHTML = `<button class="video-falso" id="video-falso"><span class="play">${arte('play', 3, '')}</span>Vídeo indisponível</button>`;
-        $('#video-falso').onclick = () => aviso('Abra o app pelo site para ver o vídeo.');
-      };
-      if (tocarJa) video.play().catch(() => { /* o navegador não deixou tocar sozinho: o aluno toca no play */ });
-    }
-    if ($('#video-falso')) $('#video-falso').onclick = () => aviso('O vídeo ainda está em produção.');
+    // o vídeo tem a sua própria narração: ao tocar, a narração do app e a música param (nunca duas vozes juntas)
+    video.onplay = () => { calar(); definirMusica(null); };
+    // ao pausar ou terminar, a música volta (só se a criança ainda estiver nesta tela)
+    video.onpause = () => { if (minhaTela === partida) definirMusica('inicio'); };
+    // sem o arquivo do vídeo (ex.: só o index.html baixado, sem a pasta midia): mostra um aviso no lugar
+    video.onerror = () => {
+      caixa.classList.remove('vertical');
+      caixa.innerHTML = `<button class="video-falso" id="video-falso"><span class="play">${arte('play', 3, '')}</span>Vídeo indisponível</button>`;
+      $('#video-falso').onclick = () => aviso('Abra o app pelo site para ver o vídeo.');
+    };
+    if (tocarJa) video.play().catch(() => { /* o navegador não deixou tocar sozinho: o aluno toca no play */ });
   };
   mostrarVideo(false, false);
   // antes do vídeo, pergunta se o aluno precisa de Libras (tocar fora da janela = sem Libras)
@@ -7408,7 +7508,7 @@ const FRASES_MASCOTE = {
     'Leia com calma: as pistas ajudam muito!',
     'Cada fase é uma aventura nova!'
   ],
-  // curiosidades ligadas às matérias dos jogos (conferidas: fatos simples e verdadeiros)
+  // curiosidades ligadas às matérias dos jogos
   curiosidades: [
     'Você sabia? O polvo tem três corações!',
     'Você sabia? O Sol é uma estrela.',
@@ -7436,7 +7536,7 @@ const FRASES_MASCOTE = {
     'Você sabia? Toda frase começa com letra maiúscula.',
     'Você sabia? Nomes de pessoas e de cidades começam com letra maiúscula.',
     'Você sabia? Capivara, pipoca e jacaré são palavras que vieram do tupi.',
-    'Você sabia? Os povos indígenas já viviam no Brasil muito antes dos portugueses chegarem.',
+    'Você sabia? Os povos indígenas já viviam no Brasil muito antes da chegada dos portugueses.',
     'Você sabia? O Brasil ficou independente em 1822.',
     'Você sabia? O Brasil é o maior país da América do Sul.',
     'Você sabia? O Sol nasce do lado Leste.',
@@ -7453,8 +7553,8 @@ const FRASES_MASCOTE = {
   cuidado: [
     'Que tal beber um pouco de água?',
     'Pisque bem os olhos e olhe para longe um pouquinho.',
-    'Vamos respirar fundo? Puxa... e solta!',
-    'Espreguiça comigo: braços para cima!',
+    'Vamos respirar fundo? Puxe o ar... e solte!',
+    'Vamos nos espreguiçar? Braços para cima!',
     'Sente com as costas retinhas!',
     'Deixe a tela um pouco longe dos olhos.',
     'Já brincou ao ar livre hoje?',
@@ -7490,11 +7590,11 @@ const saudacao = () => {
 // frase que depende do que o aluno fez: coração do dia e a última partida
 function fraseDoMomento() {
   const v = vitoriasHoje(), falta = META_DIARIA - v;
-  const ultima = estado.historico.at(-1);
+  const ultima = estado.historico[estado.historico.length - 1];
   if (ultima && diaDe(ultima.data) === diaDe(Date.now()) && JOGOS[ultima.jogo]) {
     // compara com a partida anterior do mesmo jogo e da mesma dificuldade (elogio específico, ao esforço)
     const mesmas = estado.historico.filter(h => h.jogo === ultima.jogo && difDe(h) === difDe(ultima));
-    const anterior = mesmas.at(-2);
+    const anterior = mesmas[mesmas.length - 2];
     const { nome, artigo } = JOGOS[ultima.jogo];   // artigo: 'o' ou 'a' (no Mercadinho, na Balança)
     const em = artigo === 'a' ? 'na' : 'no';
     if (anterior && ultima.tentativas < anterior.tentativas) return `Você usou menos tentativas ${em} ${nome}! Seu treino funcionou.`;
@@ -7562,12 +7662,139 @@ const noticiasDeHoje = () => [...NOTICIAS, ...(NOTICIAS_DO_MES[new Date().getMon
 
 /* =========================================================
    CENÁRIO DA TELA INICIAL: o cantinho de estudo
-   Pixel art desenhada no código (ampliada 3x), do tamanho do palco da tela.
-   O chão fica sempre na altura dos pés do mascote: o cenário é redesenhado
-   quando o palco muda de tamanho (outro celular, o balão de fala mudando).
+   Desenho da equipe (115 x 140 pixels, ampliado 3x). A parede listrada, o rodapé e o
+   chão de tábuas são desenhados aqui, de ponta a ponta do palco; os objetos (janela,
+   estante, planta e tapete) vêm da grade OBJETOS_CENARIO, centralizados. O cenário é
+   redesenhado quando o palco muda de tamanho (outro celular, o balão de fala mudando),
+   sempre com os pés do mascote no meio do tapete.
    ========================================================= */
 const ESCALA_CENARIO = 3;
 const cacheCenario = new Map();
+// cada letra da grade é uma cor; '.' deixa ver a parede e o chão
+const CORES_CENARIO = {
+  // madeira: janela, prateleiras e terra do vaso (claro, normal e sombra)
+  p: '#C9874A', j: '#8C5A2B', b: '#5C3F23',
+  // céu da janela; branco das nuvens e das etiquetas dos livros
+  c: '#A5D8FF', w: '#FFFFFF',
+  // folhas da planta (claro, normal e sombra; V também é a terra do globo)
+  f: '#37B24D', V: '#009917', r: '#1F5E2A',
+  // vaso (cor e sombra)
+  T: '#E8590C', R: '#853408',
+  // livros: cada cor com a sua sombra
+  z: '#E03131', g: '#6E1818', y: '#1C7ED6', n: '#0A2C4A', a: '#2F9E44', Y: '#164D1F', H: '#7048E8', e: '#2C1D57', N: '#F06595', E: '#572838', d: '#FCC419', i: '#4D3B08',
+  // globo (mar, sombras do mar e brilho da terra)
+  K: '#4DABF7', G: '#3275A8', h: '#275273', D: '#51CF66',
+  // tapete (meio, faixa e borda)
+  m: '#D0BFFF', v: '#B197FC', t: '#9775FA'
+};
+const OBJETOS_CENARIO = [
+  '..jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj.......................................................................',
+  '..jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj.......................................................................',
+  '..jjbbbbbbbbbbbbbjjbbbbbbbbbbbbbjj.......................................................................',
+  '..jjbcccccccccccbjjbcccccccccccbjj.......................................................................',
+  '..jjbcccccccccccbjjbcccccccccccbjj.......................................................................',
+  '..jjbcccccccccccbjjbcccccccccccbjj.......................................................................',
+  '..jjbcccccccccccbjjbcccccccccccbjj.......................................................................',
+  '..jjbccccccccccwbjjbwccccccccccbjj.......................................................................',
+  '..jjbccccwwwwwwwbjjbwwcccccccccbjj.......................................................................',
+  '..jjbcccwwwwwwwwbjjbwwcccccccccbjj.......................................................................',
+  '..jjbcccwwwwwwwwbjjbwccccccccccbjj.......................................................................',
+  '..jjbccccw.wwwwwbjjbcccccccccccbjj...........................................aaY.........................',
+  '..jjbbbbbbbbbbbbbjjbbbbbbbbbbbbbjj...................................zzg.....aaY.....HHe.................',
+  '..jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj...................................zzg.yyn.www.....HHe.NNE.............',
+  '..jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj...................................www.yyn.aaY.ddi.www.NNE.............',
+  '..jjbbbbbbbbbbbbbjjbbbbbbbbbbbbbjj...................................zzg.www.aaY.ddi.HHe.www.............',
+  '..jjbcccccccccccbjjbcccccwwccccbjj...................................zzg.yyn.aaY.www.HHe.NNE.............',
+  '..jjbcccccccccccbjjbcccwwwwwwccbjj...................................zzg.yyn.aaY.ddi.HHe.NNE.............',
+  '..jjbcccccccccccbjjbcccwwwwwwccbjj...................................zzg.yyn.aaY.ddi.HHe.NNE.............',
+  '..jjbcccccccccccbjjbcccccwwccccbjj...................................zzg.yyn.aaY.ddi.HHe.NNE.............',
+  '..jjbcccccccccccbjjbcccccccccccbjj...................................zzg.yyn.aaY.ddi.HHe.NNE.............',
+  '..jjbcccccccccccbjjbcccccccccccbjj...................................zzg.yyn.aaY.ddi.HHe.NNE.............',
+  '..jjbcccccccccccbjjbcccccccccccbjj.................................jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj',
+  '..jjbcccccccccccbjjbcccccccccccbjj.................................jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj',
+  '..jjbcccccccccccbjjbcccccccccccbjj.................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+  '..jjbcccccccccccbjjbcccccccccccbjj.......................................................................',
+  '..jjbbbbbbbbbbbbbjjbbbbbbbbbbbbbjj.......................................................................',
+  '..jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj.......................................................................',
+  'pppppppppppppppppppppppppppppppppppp.....................................................................',
+  'pppppppppppppppppppppppppppppppppppp.....................................................................',
+  'jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj.....................................................................',
+  '.........................................................................................................',
+  '.............................................................................KKKK........................',
+  '...........................................................................KKKKKKKK................aaY...',
+  '..........................................................................KDDDDKKKKh...............aaY...',
+  '..........................................................................KDVVVKKKKh.......zzg.....aaY...',
+  '.........................................................................KKDDVVKKKGGh......zzg.....aaY...',
+  '.........................................................................KKDVVDKKKGGh......zzg.yyn.aaY...',
+  '.........................................................................KKKKKKKKGGGh......zzg.yyn.aaY...',
+  '.........................................................................hKKKKKDDVVGh......zzg.yyn.aaY...',
+  '..........................................................................hGKKKDVVVh.......zzg.yyn.aaY...',
+  '..........................................................................hGGKKGGGGh.......zzg.yyn.aaY...',
+  '...........................................................................hhGGGGGh........zzg.yyn.aaY...',
+  '.............................................................................hhhhh.........zzg.yyn.aaY...',
+  '..............................................................................bbb..........zzg.yyn.aaY...',
+  '..............................................................................bbb..........zzg.yyn.aaY...',
+  '...................................................................jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj',
+  '...................................................................jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj',
+  '...................................................................bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+  '.........................................................................................................',
+  '.........................................................................................................',
+  '.........................................................................................................',
+  '.........................................................................................................',
+  '.........................................................................................................',
+  '.........................................................................................................',
+  '.........................................................................................................',
+  '.........................................................................................................',
+  '........ffffV............................................................................................',
+  '......fffffVVVf..........................................................................................',
+  '....fffffffffffff........................................................................................',
+  '..fffffffffffffffff......................................................................................',
+  '.rffffffffffVfffffff.....................................................................................',
+  'rVffVVfffffffffffffff....................................................................................',
+  'rVffVffffffffVfffffff....................................................................................',
+  'rVVffffffffffffffffff....................................................................................',
+  'rVVffffffffffffffffff....................................................................................',
+  'rVVVVVfffVfffffffffff....................................................................................',
+  '.rVVVffffffffffffffr.....................................................................................',
+  'rVVVVVffffffffffVfVVr....................................................................................',
+  'rVVVVVVfffffffffVVVVr....................................................................................',
+  'rVVVVVVVVffffffVVVVVr....................................................................................',
+  'rVVVVVVVVVVVVVVVVVVVr....................................................................................',
+  '.rVVVVVVVVVVVVVVVVVr.....................................................................................',
+  '..rrrVVVVVVVVVVVrrr......................................................................................',
+  '...RjrrrVVVVVVVrTR.......................................................................................',
+  '...RTjjjrrrrrrrTTR.......................................................................................',
+  '...RTTTjjjjjjjTTTR.......................................................................................',
+  '....RjjjjjjjjjjjR........................................................................................',
+  '....RTTjjjjjjjTTR........................................................................................',
+  '....RTTTTTTTTTTTR........................................................................................',
+  '....RTTTTTTTTTTTR........................................................................................',
+  '....RTTTTTTTTTTTR........................................................................................',
+  '....RTTTTTTTTTTTR........................................................................................',
+  '....RTTTTTTTTTTTR........................................................................................',
+  '....RTTTTTTTTTTTR.......................tttttttttttttttttttttttt.........................................',
+  '....RTTTTTTTTTTTR..............ttttttttttvvvvvvvvvvvvvvvvvvvvvvtttttttttt................................',
+  '.....RRTTTTTTTRR..........ttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttt...........................',
+  '.......RRRRRRR........ttttttvvvvvvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvvvvvvtttttt.......................',
+  '...................tttttvvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvvttttt....................',
+  '.................ttvvvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvvttt..................',
+  '...............ttvvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvvtt................',
+  '...............tvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvt................',
+  '..............tvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvt...............',
+  '..............tvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvt...............',
+  '...............tvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvt................',
+  '...............ttvvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvvtt................',
+  '.................tttvvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvvttt..................',
+  '...................tttttvvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvvttttt....................',
+  '......................ttttttvvvvvvvvvvvvmmmmmmmmmmmmmmmmmmmmmmmmvvvvvvvvvvvvtttttt.......................',
+  '..........................tttttttvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvttttttt...........................',
+  '...............................ttttttttttvvvvvvvvvvvvvvvvvvvvvvtttttttttt................................',
+  '........................................tttttttttttttttttttttttt.........................................'
+];
+// onde a grade fica no desenho de 115 x 140: começa na coluna 5 e na linha 27, e o chão
+// (a linha escura embaixo do rodapé) é a linha 108
+const LARGURA_CENARIO = 115, OBJETOS_X = 5, OBJETOS_Y = 27, PISO_CENARIO = 108;
+
 // largura e altura do palco em px; pes = altura dos pés do mascote, em px, a partir do topo do palco
 function cenarioEstudo(largura, altura, pes) {
   const W = Math.ceil(largura / ESCALA_CENARIO), H = Math.ceil(altura / ESCALA_CENARIO), chao = Math.round(pes / ESCALA_CENARIO);
@@ -7577,46 +7804,32 @@ function cenarioEstudo(largura, altura, pes) {
   tela.width = W; tela.height = H;
   const ctx = tela.getContext('2d');
   const ret = (x, y, w, h, cor) => { ctx.fillStyle = cor; ctx.fillRect(x, y, w, h); };
-  const px = (x, y, cor) => ret(x, y, 1, 1, cor);
-  const eli = (cx, cy, rx, ry, cor, borda) => {
-    for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
-      const d = ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2;
-      if (d <= 1) px(x, y, borda && d > .78 ? borda : cor);
-    }
-  };
-  const piso = chao - 2;   // a linha do rodapé fica logo acima dos pés
-  // parede listrada, rodapé e chão de tábuas (de ponta a ponta do palco)
+  // os pés do mascote ficam no meio do tapete, 10 pixels abaixo do rodapé. Em telas mais baixas, o cenário
+  // desce até 8 pixels para a janela caber inteira, e o mascote fica mais perto da parede, atrás do tapete
+  const piso = Math.min(chao - 2, Math.max(chao - 10, PISO_CENARIO - OBJETOS_Y + 2));
+  // parede listrada e rodapé, com uma sombra embaixo
   ret(0, 0, W, H, '#FFF4E6');
   for (let x = 0; x < W; x += 8) ret(x, 0, 3, piso - 3, '#FFEDD5');
   ret(0, piso - 3, W, 3, '#C9874A');
-  for (let y = piso; y < H; y++) for (let x = 0; x < W; x++)
-    px(x, y, (y - piso) % 7 === 0 || (x + (Math.floor((y - piso) / 7) % 2) * 15) % 30 === 0 ? '#C9874A' : '#E8C08A');
-  // os objetos: no desenho original (114 de largura) o chão começa em 93; aqui eles são centralizados
-  ctx.save();
-  ctx.translate(Math.floor((W - 114) / 2), piso - 93);
-  // janela com céu e nuvem
-  ret(7, 12, 32, 28, '#8C5A2B'); ret(9, 14, 28, 24, '#A5D8FF');
-  eli(18, 22, 5, 2.5, '#FFFFFF'); eli(23, 21, 4, 2.5, '#FFFFFF'); eli(31, 30, 3, 1.6, '#FFFFFF');
-  ret(22, 14, 2, 24, '#8C5A2B'); ret(9, 25, 28, 2, '#8C5A2B'); ret(5, 40, 36, 3, '#A9743F');
-  // quadrinho com uma estrela
-  ret(48, 10, 14, 12, '#FCC419'); ret(49, 11, 12, 10, '#E7F5FF');
-  [[55, 13], [54, 15], [55, 15], [56, 15], [53, 16], [57, 16], [55, 17], [54, 18], [56, 18]].forEach(([x, y]) => px(x, y, '#F76707'));
-  // estante com livros, cadernos e um globo
-  ret(72, 34, 38, 3, '#8C5A2B'); ret(72, 58, 38, 3, '#8C5A2B');
-  [[74, 10, '#E03131'], [78, 9, '#1C7ED6'], [82, 11, '#2F9E44'], [86, 8, '#FCC419'], [90, 10, '#7048E8'], [94, 9, '#F06595']]
-    .forEach(([x, h, c]) => { ret(x, 34 - h, 3, h, c); ret(x, 34 - h + 2, 3, 1, '#FFFFFF'); });
-  ret(99, 26, 9, 8, '#F8F9FA'); ret(100, 27, 7, 1, '#ADB5BD'); ret(100, 29, 7, 1, '#ADB5BD');
-  eli(84, 50, 6, 6, '#4DABF7'); eli(82, 48, 2.5, 2, '#51CF66'); eli(86, 52, 2, 1.5, '#51CF66'); ret(83, 56, 3, 2, '#8C5A2B');
-  ret(96, 47, 3, 11, '#E03131'); ret(100, 49, 3, 9, '#1C7ED6'); ret(104, 45, 3, 13, '#2F9E44');
-  // planta no vaso
-  eli(14, 70, 7, 9, '#2F9E44'); eli(9, 74, 4, 6, '#37B24D'); eli(19, 74, 4, 6, '#37B24D'); eli(14, 64, 3, 4, '#40C057');
-  ret(8, 78, 13, 13, '#E8590C'); ret(7, 78, 15, 3, '#F76707');
-  // tapete embaixo do mascote
-  eli(57, 96, 38, 9, '#B197FC', '#9775FA'); eli(57, 96, 30, 6, '#D0BFFF');
-  // mais embaixo, se couber: o baú e a caixa de brinquedos
-  ret(6, 140, 20, 14, '#A9743F'); ret(7, 141, 18, 2, '#C9874A');
-  ret(88, 146, 18, 12, '#FFFFFF'); ret(89, 147, 16, 2, '#4DABF7');
-  ctx.restore();
+  ret(0, piso, W, 1, '#8C5A2B');
+  // chão de tábuas: uma linha a cada 7 pixels e as emendas desencontradas, de 30 em 30
+  // (a primeira fileira, encostada no rodapé, não tem emendas)
+  ret(0, piso + 1, W, H - piso - 1, '#E8C08A');
+  for (let k = 1; piso + 7 * k < H; k++) {
+    ret(0, piso + 7 * k, W, 1, '#C9874A');
+    for (let x = k % 2 ? 15 : 0; x < W; x += 30) ret(x, piso + 7 * k + 1, 1, 6, '#C9874A');
+  }
+  // os objetos, centralizados no palco e com o chão do desenho no chão do palco.
+  // Cada trecho seguido da mesma cor vira um retângulo só.
+  const ox = Math.floor((W - LARGURA_CENARIO) / 2) + OBJETOS_X, oy = piso - PISO_CENARIO + OBJETOS_Y;
+  OBJETOS_CENARIO.forEach((linha, y) => {
+    for (let x = 0; x < linha.length;) {
+      let fimTrecho = x + 1;
+      while (linha[fimTrecho] === linha[x]) fimTrecho++;
+      if (linha[x] !== '.') ret(ox + x, oy + y, fimTrecho - x, 1, CORES_CENARIO[linha[x]]);
+      x = fimTrecho;
+    }
+  });
   const url = tela.toDataURL();
   if (cacheCenario.size > 20) cacheCenario.clear();
   cacheCenario.set(chave, url);
@@ -7643,7 +7856,7 @@ function telaInicio(main) {
       <div class="home-topo">
         <div class="nivel">
           <span class="nivel-badge">${spr('estrela', 2, '')} Nível ${estado.nivel}</span>
-          <div class="barra-xp" title="${estado.xp}/${precisa} XP"><span style="width:${Math.round(estado.xp / precisa * 100)}%"></span></div>
+          <div class="barra-xp" title="${estado.xp}/${precisa} XP" role="progressbar" aria-label="XP para o próximo nível" aria-valuemin="0" aria-valuemax="${precisa}" aria-valuenow="${estado.xp}"><span style="width:${Math.round(estado.xp / precisa * 100)}%"></span></div>
         </div>
         <div class="hud">
           <button class="coracao" id="coracao" aria-label="Progresso de hoje: ${vida.nota}">${spr(vida.sprite)}</button>
@@ -7651,7 +7864,7 @@ function telaInicio(main) {
         </div>
       </div>
 
-      <div class="noticias" aria-label="Notícias"><span class="noticias-tag">${spr('led', 2, '')}</span><div class="trilho"><span id="noticia"></span></div></div>
+      <button class="noticias" id="noticias"><span class="noticias-tag">${spr('led', 2, 'Notícias:')}</span><span class="trilho"><span id="noticia"></span></span></button>
 
       <div class="palco com-cenario">
         ${pensamentoHTML({ cor: estado.cor, usando: estado.usando })}
@@ -7725,12 +7938,14 @@ function telaInicio(main) {
 const MENOS_MOVIMENTO = window.matchMedia('(prefers-reduced-motion: reduce)');
 const TEMPO_NOTICIA_PARADA = 7000;
 
+// Tocar na faixa para a notícia, mostra ela inteira e lê em voz alta (com a narração ligada);
+// tocar de novo volta a passar. O mouse em cima também segura a notícia, para dar tempo de ler.
 function rodarNoticias() {
   const minhaPartida = partida;
-  let ultima = -1;
+  const faixa = $('#noticias'), el = $('#noticia');
+  let ultima = -1, anim = null, timer = null, pausada = false;
   const proxima = () => {
-    const el = $('#noticia');
-    if (minhaPartida !== partida || !el) return;
+    if (minhaPartida !== partida || !el.isConnected) return;
     const lista = noticiasDeHoje();
     let i;
     do { i = sortear(0, lista.length - 1); } while (i === ultima && lista.length > 1);
@@ -7738,21 +7953,37 @@ function rodarNoticias() {
     el.textContent = lista[i];
     const parada = MENOS_MOVIMENTO.matches;
     el.parentElement.classList.toggle('parada', parada);
-    if (parada) { setTimeout(proxima, TEMPO_NOTICIA_PARADA); return; }
+    if (parada) { timer = setTimeout(proxima, TEMPO_NOTICIA_PARADA); return; }
     const largura = el.parentElement.clientWidth, texto = el.scrollWidth;
-    const anim = el.animate(
+    anim = el.animate(
       [{ transform: `translateX(${largura}px)` }, { transform: `translateX(${-texto}px)` }],
       { duration: (largura + texto) / 55 * 1000, easing: 'linear' }
     );
     anim.onfinish = proxima;
   };
+  faixa.onclick = () => {
+    tocar('clique');
+    pausada = !pausada;
+    faixa.classList.toggle('pausada', pausada);
+    if (pausada) {
+      clearTimeout(timer);
+      if (anim) anim.cancel();
+      el.parentElement.classList.add('parada');
+      falar(el.textContent);
+    } else {
+      calar();
+      proxima();
+    }
+  };
+  faixa.onmouseenter = () => { if (anim && !pausada) anim.pause(); };
+  faixa.onmouseleave = () => { if (anim && !pausada && anim.playState === 'paused') anim.play(); };
   proxima();
 }
 
 /* ---------- dificuldade ----------
    Cada jogo tem as regras de cada dificuldade em JOGOS[id].dificuldades.
-   "Médio" é o jogo como era antes das dificuldades, por isso os recordes
-   e as partidas antigas (sem o campo "dificuldade") contam como Médio. */
+   Partidas e recordes salvos sem o campo "dificuldade" (de antes de as
+   dificuldades existirem) contam como Médio. */
 const DIFICULDADES = {
   facil: { nome: 'Fácil', barras: 1 },
   medio: { nome: 'Médio', barras: 2 },
@@ -7810,7 +8041,7 @@ function escolherFase(id) {
   salvar();
   return escolhida;
 }
-// fases que o aluno já VENCEU: abrem cartões no Caderno e contam para as conquistas
+// fases que o aluno já venceu: abrem cartões no Caderno e contam para as conquistas
 function faseVencida(id, fase) {
   return !!(estado.fases[id]?.vencidas?.includes(fase) || estado.historico.some(h => h.jogo === id && h.fase === fase));
 }
@@ -8093,7 +8324,7 @@ function abrirComoJogar(id) {
   const fundo = document.createElement('div');
   fundo.className = 'modal-fundo';
   fundo.innerHTML = `
-    <div class="modal como-jogar" role="dialog" aria-label="Como jogar ${jogo.nome}">
+    <div class="modal como-jogar" role="dialog" aria-modal="true" aria-label="Como jogar ${jogo.nome}">
       <h2 class="titulo-config">${arte(jogo.icone, 2, '')} Como jogar</h2>
       <div class="palco-demo" id="palco-demo"><div class="demo"></div><span class="mao-demo" id="mao-demo">${arte('mao', 3, '')}<i class="segurar-demo"></i></span></div>
       <p class="passo-demo" id="passo-demo" aria-live="polite"></p>
@@ -8276,9 +8507,8 @@ function terminarJogo(id, tentativas, minimo, dif = 'medio', fase = null) {
     const f = estado.fases[id] = estado.fases[id] || { saco: [], vistas: [] };
     f.vencidas = [...new Set([...(f.vencidas || []), fase])];
   }
-  // o histórico guarda as últimas LIMITE_HISTORICO partidas. Com 200, a partir da 201ª vitória o Progresso parava de contar
-  // e cartões do Caderno (que abrem com vitórias na matéria) fechavam de novo; 2000 partidas são dezenas de horas de jogo
-  // e cabem com folga no navegador (~200 KB)
+  // o histórico guarda só as últimas LIMITE_HISTORICO partidas (2000 são dezenas de horas de jogo, uns 200 KB).
+  // Não pode ser curto: o Progresso, as conquistas e os cartões do Caderno são contados a partir dele.
   while (estado.historico.length > LIMITE_HISTORICO) estado.historico.shift();
   salvar();
 
@@ -8449,7 +8679,8 @@ function telaVisual(main) {
         prova = null;
         salvar();
         tocar('moeda');
-        aviso(`${x.nome} comprado!`);
+        // "Compra feita" serve para qualquer item (com "comprado" ficaria "Coroa comprado", "Óculos 3D comprado")
+        aviso(`Compra feita: ${semPontoFinal(x.nome)}!`, ['Compra feita!', comPonto(x.nome)]);
         const novas = verificarConquistas();
         if (novas.length) setTimeout(() => avisarConquistas(novas), 2400);
         render(true);
@@ -8595,7 +8826,7 @@ function telaProgresso(main) {
         <div class="mascote">${mascoteHTML('feliz', undefined, 1)}</div>
         <div style="flex:1">
           <b>${spr('estrela', 2, '')} Nível ${estado.nivel}</b>
-          <div class="barra-grande"><span style="width:${Math.round(estado.xp / precisa * 100)}%"></span></div>
+          <div class="barra-grande" role="progressbar" aria-label="XP para o próximo nível" aria-valuemin="0" aria-valuemax="${precisa}" aria-valuenow="${estado.xp}"><span style="width:${Math.round(estado.xp / precisa * 100)}%"></span></div>
           <small>Faltam ${precisa - estado.xp} XP para o nível ${estado.nivel + 1}</small>
         </div>
       </div>
@@ -8631,9 +8862,11 @@ function telaProgresso(main) {
       if (tinhaFoco) { const novo = $(`[data-dif="${difVista}"]`, main); if (novo) novo.focus({ preventScroll: true }); }
     });
     $$('[data-abrir]', main).forEach(b => b.onclick = () => {
-      aberto = aberto === b.dataset.abrir ? null : b.dataset.abrir;
+      const tinhaFoco = document.activeElement === b, id = b.dataset.abrir;
+      aberto = aberto === id ? null : id;
       tocar('clique');
       render();
+      if (tinhaFoco) { const novo = $(`[data-abrir="${id}"]`, main); if (novo) novo.focus({ preventScroll: true }); }
     });
   };
   render();
@@ -8662,18 +8895,19 @@ function abrirConfig() {
       : a.dataset.vol ? `[data-vol="${a.dataset.vol}"][data-passo="${a.dataset.passo}"]`
       : a.dataset.nivel ? `[data-tipo="${a.closest('[data-tipo]').dataset.tipo}"] [data-nivel="${a.dataset.nivel}"]` : null;
     fundo.innerHTML = `
-      <div class="modal" role="dialog" aria-label="Configurações" tabindex="-1">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="Configurações" tabindex="-1">
         <h2 class="titulo-config">${spr('engrenagem', 2, '')} Configurações</h2>
         ${opcaoDeSom('musica', 'Música', estado.musica && nivelVolume('musica') ? 'musica' : 'musica-desligada')}
         ${opcaoDeSom('som', 'Sons', estado.som && nivelVolume('som') ? 'som-ligado' : 'som')}
         ${opcaoDeSom('voz', 'Narração', estado.voz && nivelVolume('voz') ? 'balao' : 'balao-desligado')}
         <button class="btn sec btn-com-icone" id="ver-video">${arte('video', 2, '')} Vídeo de ajuda</button>
         <button class="btn sec" id="rever">Ver a apresentação de novo</button>
-        <button class="btn sec" id="apagar" style="color:var(--vermelho)">${confirmarApagar ? 'Toque de novo para apagar tudo' : 'Apagar progresso'}</button>
+        <button class="btn sec" id="apagar" style="color:var(--verm-texto)">${confirmarApagar ? 'Toque de novo para apagar tudo' : 'Apagar progresso'}</button>
         <button class="btn btn-fechar" id="fechar">${portaHTML(2)} Fechar</button>
         <p class="sobre">Educatata · Experiência Criativa · PUCPR</p>
       </div>`;
     $$('[data-t]', fundo).forEach(b => b.onclick = () => {
+      confirmarApagar = false;   // mexeu em outra coisa: o "toque de novo para apagar" deixa de valer
       estado[b.dataset.t] = !estado[b.dataset.t];
       salvar();
       if (b.dataset.t === 'voz') { if (estado.voz) { prepararVoz('inicio'); falar('Narração ligada.'); } else calar(); }
@@ -8685,6 +8919,7 @@ function abrirConfig() {
     });
     // volume: botões - e + ou toque direto num tracinho da barra
     const mudarVolume = (tipo, nivel) => {
+      confirmarApagar = false;
       estado.volumes = { ...PADRAO_VOLUME, ...estado.volumes, [tipo]: Math.max(0, Math.min(10, nivel)) };
       salvar();
       if (tipo === 'musica') abafarMusica(falando);   // a música muda na hora
@@ -8821,7 +9056,7 @@ const avisarConquistas = novas => {
 };
 
 function telaConquistas(main) {
-  verificarConquistas();   // pega também as que já valiam antes desta versão do app
+  verificarConquistas();   // marca também as que já valiam em um progresso salvo antes de a conquista existir
   const ganhas = CONQUISTAS.filter(c => estado.conquistas[c.id]).length;
   main.innerHTML = `
     ${cabecalho(`${arte('trofeu', 2, '')} Conquistas`)}
@@ -8912,7 +9147,7 @@ const CONHECIMENTOS = {
     { fase: 'caca:ceu', icone: 'estrela', texto: 'A Terra é um planeta e gira em volta do Sol.', pergunta: 'O que a Terra é?', opcoes: ['Um planeta', 'Uma estrela', 'Um cometa'] },
     { fase: 'caca:agua', icone: 'mapa-agua', texto: 'A chuva cai das nuvens. No frio forte, a água vira gelo.', pergunta: 'De onde cai a chuva?', opcoes: ['Das nuvens', 'Do Sol', 'Das árvores'] },
     { fase: 'caca:materiais', icone: 'pedrinhas', texto: 'O vidro é transparente, a pedra é dura e a madeira vem das árvores.', pergunta: 'De onde vem a madeira?', opcoes: ['Das árvores', 'Das pedras', 'Do mar'] },
-    { fase: 'caca:ambiente', icone: 'mapa-horta', texto: 'Reciclar é transformar o que já foi usado em coisa nova. O lixo vai na lixeira.', pergunta: 'Onde o lixo deve ir?', opcoes: ['Na lixeira', 'No chão', 'No rio'] },
+    { fase: 'caca:ambiente', icone: 'mapa-horta', texto: 'Reciclar é transformar o que já foi usado em coisa nova. O lixo vai para a lixeira.', pergunta: 'Onde a gente joga o lixo?', opcoes: ['Na lixeira', 'No chão', 'No rio'] },
     { fase: 'caca:luz-som', icone: 'lampada', texto: 'A sombra aparece quando alguma coisa tapa a luz.', pergunta: 'Quando aparece a sombra?', opcoes: ['Quando algo tapa a luz', 'Quando chove', 'Quando faz barulho'] }
   ],
   'História': [
@@ -9155,6 +9390,7 @@ document.getElementById('icone-aba').href = SPRITES.estrela;   // ícone da aba:
 prepararIndicativos();
 prepararJanelas();
 ir(estado.onboarded ? 'inicio' : 'onboarding');
+window.EDUCATATA_OK = true;
 </script>
 </body>
 </html>

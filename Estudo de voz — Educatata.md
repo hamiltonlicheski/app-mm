@@ -81,10 +81,12 @@ A voz padrão do Chatterbox foi descartada: era grave (150 a 200 Hz), rápida (6
 
 ## 5. Ajustes de produção
 
-- **Velocidade no processador.** O PC não tem placa de vídeo, então tudo roda no processador. Três mudanças deixaram a geração cerca de 4 vezes mais rápida, sem mudar o som:
+- **Velocidade no processador.** O PC não tem placa de vídeo, então tudo roda no processador. Três mudanças deixaram a geração bem mais rápida, sem mudar o som de forma perceptível:
   - várias frases são geradas juntas ("em lote");
-  - o decodificador usa só os primeiros 6 s da voz de referência (a semelhança de timbre ficou igual: 0,891 contra 0,878 com 10 s);
-  - o decodificador faz 6 passos, em vez de 10, com int8 só nas camadas dele (o espectrograma fica igual).
+  - o decodificador usa só os primeiros 4 s da voz de referência (semelhança de timbre de 0,873; com 6 s era 0,891 e com 10 s, 0,878);
+  - o decodificador faz 5 passos, em vez de 10, com int8 só nas camadas dele (o espectrograma fica praticamente igual).
+
+  As primeiras cerca de 450 falas saíram com 6 s e 6 passos, antes desse último ajuste; a diferença não aparece nas medidas. Mesmo assim, as 3.827 falas diferentes (2 h 35 min de voz) levaram cerca de 10 h e meia no processador.
 
   Um atalho foi testado e **descartado**: comprimir o modelo principal para int8. Ele trocou palavras ("os sons e a narração" virou "ou são só que eles estão aqui") e mudou o timbre.
 - **Texto para a voz.** O texto mostrado na tela não muda. Só o texto enviado à voz é preparado:
@@ -96,14 +98,26 @@ A voz padrão do Chatterbox foi descartada: era grave (150 a 200 Hz), rápida (6
   - letras soltas pelo nome ("Pedro bê", "um agá") e siglas ("érre pê gê").
 - **Cada frase é gerada uma vez.** O app divide cada fala em frases, e cada frase tem o seu áudio. Frases que se repetem usam o mesmo áudio.
 - **Números.** "Você tem N moedas" (de 0 a 999), "Você usou N tentativas", "Nível N" e outros têm uma frase pronta para cada número. Acima de 999 moedas, a narração diz "mais de mil".
-- **Revisão automática.** Cada áudio é transcrito e comparado com o texto. Os que erram são gerados de novo com outra semente. Também são conferidos a duração e os silêncios no meio da frase.
+- **Revisão automática.** Cada áudio foi transcrito (Whisper large-v3-turbo) e comparado com o texto. Também foram conferidos a duração e os silêncios no meio da frase.
+  - Dos 4.322 áudios, 101 ficaram suspeitos na primeira passada. Cerca de 40 eram enganos do reconhecedor: ele escreve "R$ 7,50", "RPG" ou "14", e a voz falou certo.
+  - Achou um defeito que se repetia: às vezes o gerador "completava" o fim da voz de referência com uma sílaba solta antes da frase ("Má, alegre é adjetivo"). A causa: o trecho de referência usado para a entonação terminava no meio de uma frase ("Errar faz parte de aprender,"). Os áudios com o defeito foram gerados de novo com a referência cortada num silêncio, depois de "Vamos jogar?".
+  - Ao todo, 96 áudios foram refeitos (um deles depois, na troca de velocidade); 6 precisaram de mais de uma tentativa. O trava-língua da aranha ganhou pausas só no texto enviado à voz ("A aranha... arranha a rã").
+  - Ficaram aceitos alguns casos de pronúncia natural do português do Brasil, que o reconhecedor escreve diferente: "cachecol" soa "cachecóu" e "ler" soa "lê".
+- **Ritmo.** A mediana das falas geradas ficou em 5,2 sílabas por segundo. A primeira versão do app tocava a voz 5% mais devagar, cerca de 5 síl/s.
+  - Ouvindo, a equipe achou que a narração podia ser um pouco mais rápida. Foram feitas amostras com as mesmas falas e as pausas do app em quatro velocidades: a primeira (4,8 síl/s nessas falas) e outras 10%, 15% e 20% mais rápidas (5,3, 5,5 e 5,8 síl/s). O reconhecedor de fala entendeu todas as palavras nas quatro.
+  - A equipe escolheu a de 15% (28/11/2026). Agora a voz toca 9% mais rápido do que foi gerada (`VELOCIDADE = 1.0925` no `finalizar.py`, com o rubberband, sem mudar o tom).
+  - Medindo todas as falas do app, a mediana ficou em 5,7 síl/s, e metade delas fica entre 5,3 e 6,1. É um pouco acima da faixa calma do item 2, perto do ritmo de um adulto lendo em voz alta.
+  - Palavras soltas ("Dez", "Azul", "Isso!") tocam como foram geradas, sem acelerar. Nelas a velocidade quase não se nota, e a aceleração borrava a consoante do começo: o reconhecedor passou a ouvir "Dez" como "É isso".
+  - A conferência achou um defeito que já existia na primeira versão: o filtro de velocidade do ffmpeg às vezes descartava os últimos 70 a 85 ms do áudio. Quase sempre isso só comia o silêncio do fim. Em algumas frases curtas, como "2 mais 3" e "Metade de 6", podia raspar o fim da última palavra. Agora o áudio entra no filtro com um silêncio a mais e sai cortado no tamanho exato.
+  - Nessa conferência, "Depois o segundo..." (Como jogar do Maestro) foi gerada de novo. O "De" já saía fraco, e acelerado o reconhecedor só ouvia "Pois o segundo".
+  - Para mudar de novo, basta rodar o `finalizar.py` com outra `VELOCIDADE`. Ele refaz os pacotes a partir dos mesmos áudios em uns 5 minutos, sem gerar a voz de novo.
 - **Marca d'água.** O Chatterbox põe em todo áudio uma marca d'água inaudível (PerTh), que identifica a fala como gerada por IA. Isso é bom para a transparência.
 
 ## 6. Como a narração toca no app
 
 - **Um canal só.** Uma fala nova corta a anterior. Com `fila`, ela espera a fala atual terminar, como na instrução que vem depois do "Isso!". `calar()` para tudo na hora: ao trocar de tela, ao fechar uma janela ou as Configurações e quando o vídeo começa. Duas vozes nunca tocam juntas.
 - **Fim de jogo e Teatro.** A tela de vitória espera a última fala do jogo terminar (por exemplo, o fato da Linha do tempo). No Teatro, primeiro vem o "Isso! Feliz!", depois o mascote interpreta a cena, sem um cortar o outro.
-- **Pacotes de voz.** Os áudios (MP3 a 40 kbps) ficam em poucos arquivos, `midia/voz/voz-<grupo>.js`, um por tela ou jogo. Assim:
+- **Pacotes de voz.** Os áudios (MP3 a 40 kbps) ficam em 29 arquivos, `midia/voz/voz-<grupo>.js`, um por tela ou jogo (61,9 MB no total, 5,6 MB no maior). Assim:
   - dá para enviar tudo pelo site do GitHub, que aceita até 100 arquivos por envio;
   - o app abre direto do computador, sem servidor;
   - o pacote de um jogo já começa a carregar na tela de "Carregando".
@@ -114,7 +128,7 @@ A voz padrão do Chatterbox foi descartada: era grave (150 a 200 Hz), rápida (6
 
 - A voz é de IA. Ela soa natural, mas não é uma pessoa. Se no futuro alguém da equipe puder gravar, os scripts da pasta `Voz/` mostram que frases gravar, e a troca é só substituir os pacotes.
 - No Teatro, a emoção vem do texto da cena e de uma intensidade maior ou menor na geração. Não é uma atuação de verdade.
-- Esta escolha foi feita por medidas, não de ouvido. **A equipe precisa ouvir** as amostras e aprovar a voz antes de publicar.
+- A voz foi escolhida por medidas, não de ouvido. A equipe ouviu as amostras e pediu a fala um pouco mais rápida, o que já foi feito. Antes de publicar, vale ouvir também dentro do app.
 
 ## Referências
 
